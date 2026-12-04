@@ -18,10 +18,10 @@ const secondaryButton =
   "inline-flex h-9 items-center gap-1.5 rounded-lg border border-input bg-card px-3 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
 
 export function CartListActions({ className }: { className?: string }) {
-  const { totals, clearCart } = useShop()
+  const { totals, leaving, clearCart } = useShop()
   const [confirmOpen, setConfirmOpen] = useState(false)
 
-  if (totals.itemCount === 0) return null
+  if (totals.itemCount === 0 && leaving.length === 0) return null
 
   const countLabel = totals.itemCount === 1 ? "1 Artikel" : `${totals.itemCount} Artikel`
 

@@ -5,7 +5,7 @@ import Link from "next/link"
 import { ArrowLeft } from "lucide-react"
 import { CATEGORIES } from "@/data/products"
 import { useShop } from "@/lib/shop-store"
-import { CartItemRow } from "@/components/cart/cart-item-row"
+import { CartLineList, CollapsingSection } from "@/components/cart/cart-line-list"
 import { CartListActions } from "@/components/cart/cart-list-actions"
 import { CartSummary } from "@/components/cart/cart-summary"
 import { CartCheckoutAction } from "@/components/cart/cart-checkout-action"
@@ -13,13 +13,14 @@ import { MobileSummaryBar } from "@/components/cart/mobile-summary-bar"
 import { Switch } from "@/components/ui/switch"
 
 export function CartPageContent() {
-  const { totals } = useShop()
+  const { totals, leaving } = useShop()
   const [grouped, setGrouped] = useState(true)
   const groups = CATEGORIES.map((category) => ({
     category,
     lines: totals.lines.filter((line) => line.product.category === category.id),
-  })).filter((group) => group.lines.length > 0)
-  const hasItems = groups.length > 0
+    leaving: leaving.filter((line) => line.product.category === category.id),
+  })).filter((group) => group.lines.length > 0 || group.leaving.length > 0)
+  const hasRows = totals.lines.length > 0 || leaving.length > 0
 
   return (
     <div className="flex flex-col gap-6 pt-6 lg:pt-8">
@@ -30,7 +31,7 @@ export function CartPageContent() {
         </Link>
         <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
           <h1 className="text-2xl font-bold">Warenkorb</h1>
-          {hasItems && (
+          {hasRows && (
             <label className="flex cursor-pointer items-center gap-2 text-sm font-medium">
               Nach Kategorien
               <Switch checked={grouped} onCheckedChange={setGrouped} />
@@ -39,37 +40,34 @@ export function CartPageContent() {
         </div>
       </div>
       <div className="grid items-start gap-6 lg:grid-cols-[1fr_400px]">
-        {hasItems ? (
+        {hasRows ? (
           <div
             aria-label={grouped ? "Artikel nach Kategorie" : "Artikel"}
             role="region"
             className="flex min-w-0 flex-col gap-4"
           >
             {grouped ? (
-              groups.map(({ category, lines }) => (
-                <section
+              groups.map(({ category, lines, leaving: groupLeaving }) => (
+                <CollapsingSection
                   key={category.id}
+                  as="section"
+                  collapsing={lines.length === 0}
                   aria-labelledby={`cart-cat-${category.id}`}
                   className="rounded-xl bg-card px-4 pt-4 ring-1 ring-border sm:px-6"
                 >
                   <h2 id={`cart-cat-${category.id}`} className="text-sm font-bold">
                     {category.label}
                   </h2>
-                  <ul className="divide-y">
-                    {lines.map((line) => (
-                      <CartItemRow key={line.product.id} line={line} />
-                    ))}
-                  </ul>
-                </section>
+                  <CartLineList lines={lines} leaving={groupLeaving} collapseRows={lines.length > 0} />
+                </CollapsingSection>
               ))
             ) : (
-              <div className="rounded-xl bg-card px-4 ring-1 ring-border sm:px-6">
-                <ul className="divide-y">
-                  {groups.flatMap(({ lines }) => lines).map((line) => (
-                    <CartItemRow key={line.product.id} line={line} />
-                  ))}
-                </ul>
-              </div>
+              <CollapsingSection
+                collapsing={totals.lines.length === 0}
+                className="rounded-xl bg-card px-4 ring-1 ring-border sm:px-6"
+              >
+                <CartLineList lines={totals.lines} leaving={leaving} collapseRows={totals.lines.length > 0} />
+              </CollapsingSection>
             )}
             <CartListActions />
           </div>
@@ -85,7 +83,7 @@ export function CartPageContent() {
           <CartCheckoutAction />
         </CartSummary>
       </div>
-      {hasItems && <MobileSummaryBar totals={totals} action={<CartCheckoutAction compact />} />}
+      {hasRows && <MobileSummaryBar totals={totals} action={<CartCheckoutAction compact />} />}
     </div>
   )
 }

@@ -9,14 +9,16 @@ const sizes = {
 
 type PriceProps = {
   cents: number
+  /** Visual cents while a tween is in flight. The accessible name stays on `cents`. */
+  displayCents?: number
   size?: keyof typeof sizes
   approx?: boolean
   className?: string
 }
 
 /** Big euros with superscript cents, e.g. 1⁹⁹ €. */
-export function Price({ cents, size = "md", approx = false, className }: PriceProps) {
-  const [euros, rest] = splitPrice(cents)
+export function Price({ cents, displayCents, size = "md", approx = false, className }: PriceProps) {
+  const [euros, rest] = splitPrice(displayCents ?? cents)
   const s = sizes[size]
   return (
     <span className={cn("inline-flex items-start font-bold leading-none tabular-nums", className)}>

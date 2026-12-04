@@ -19,6 +19,12 @@ With `prefers-reduced-motion: reduce`, the icon swaps and the bar jumps.
 
 Whether the cart just crossed is `thresholdCrossing` in `lib/minimum-threshold.ts`. The morph uses [morphicons](https://github.com/guillermolg00/morphicons) (MIT). The glow is a short sheen on the bar.
 
+## Cart quantity
+
+Pressing + or − rolls that digit up or down. The line total and the cart total count to the new price. Removing an item collapses the row so the rows under it slide up, and a Rückgängig toast stays for about 3 seconds. With `prefers-reduced-motion: reduce`, the quantity, the prices and the row update immediately.
+
+The roll and the measured collapse follow the number stepper and show-more in [interior](https://github.com/ddoemonn/interior) (MIT).
+
 ## Adding a product
 
 Adding from the catalog sends a small copy of the thumbnail along a short curve into the cart icon. The cart counter bumps when the copy lands. The curve ends on the cart icon, above the deal bar, so it does not replay or retarget the glow or the truck-to-check. Those still run on their own when the goods value crosses the minimum, including on the same add.

@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation"
 import { Leaf, Search, ShoppingCart } from "lucide-react"
 import { SHOP_NAME } from "@/config"
 import { formatEUR } from "@/lib/format"
+import { TweenedEuro } from "@/components/tweened-euro"
 import { useShop } from "@/lib/shop-store"
 import { cn } from "@/lib/utils"
 import { onCartFlightLanded } from "@/components/cart-flight"
@@ -126,7 +127,7 @@ function CartButton({ className }: { className?: string }) {
       </span>
       <span className="tabular-nums" aria-hidden="true">
         {hasItems ? (
-          formatEUR(totals.goodsWithPfandCents)
+          <TweenedEuro cents={totals.goodsWithPfandCents} decorative align="start" />
         ) : (
           <>
             <span className="sm:hidden">{formatEUR(0)}</span>

@@ -4,7 +4,7 @@ import { useId, useState } from "react"
 import { ChevronUp } from "lucide-react"
 import type { CartTotals } from "@/lib/pricing"
 import { cn } from "@/lib/utils"
-import { Price } from "@/components/price"
+import { TweenedPrice } from "@/components/tweened-euro"
 import { CartSummary } from "@/components/cart/cart-summary"
 
 type MobileSummaryBarProps = {
@@ -39,7 +39,7 @@ export function MobileSummaryBar({ totals, showReserveNote, action }: MobileSumm
             Gesamt
             <ChevronUp className={cn("size-3.5 transition-transform", open && "rotate-180")} aria-hidden="true" />
           </span>
-          <Price cents={totals.totalCents} approx={totals.hasWeighed} />
+          <TweenedPrice cents={totals.totalCents} approx={totals.hasWeighed} />
           <span className="sr-only">{open ? "Zusammenfassung ausblenden" : "Zusammenfassung anzeigen"}</span>
         </button>
         <div className="min-w-0 flex-1">{action}</div>

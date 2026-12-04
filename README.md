@@ -20,7 +20,7 @@ New customers build a cart before they know the deal: the minimum order, the del
 
 1. Welcome window — postcode check, then the deal: minimum order, free first delivery, next slot, starting credit.
 2. Shopping — the deal bar stays visible with progress to the minimum. "Mit KI auffüllen" suggests items; the customer confirms.
-3. Cart — one compact summary, delivery-fee tiers on demand, card hold for weighed items explained in one line. Items grouped by category or as one list.
+3. Cart — one compact summary, delivery-fee tiers on demand, card hold for weighed items explained in one line. Items grouped by category or as one list. + and − roll the quantity, and the totals ease to the new price. Removing a row collapses it; Rückgängig puts it back for a few seconds.
 4. Checkout — one page: a sticky stepper and a checklist with the same steps, three clear states (done / open / error), and an order button that says what's still missing. "Standort verwenden" fills a sample address (demo only).
    
 ## How it was built
@@ -42,6 +42,8 @@ The order button already listed what was missing; it stayed, because the custome
 ## Stack
 
 Next.js, TypeScript, Tailwind. Business rules in `config.ts`, mock products in `data/products.ts`.
+
+The quantity roll follows the number stepper in [interior](https://github.com/ddoemonn/interior) (MIT).
 
 ## License
 

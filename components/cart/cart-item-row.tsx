@@ -2,10 +2,10 @@
 
 import Image from "next/image"
 import type { CartLine } from "@/lib/pricing"
-import { formatEUR } from "@/lib/format"
 import { QuantityStepper } from "@/components/quantity-stepper"
+import { TweenedEuro } from "@/components/tweened-euro"
 
-export function CartItemRow({ line }: { line: CartLine }) {
+export function CartItemRow({ line, frozen = false }: { line: CartLine; frozen?: boolean }) {
   const { product } = line
 
   return (
@@ -19,18 +19,24 @@ export function CartItemRow({ line }: { line: CartLine }) {
             <p className="text-sm font-medium leading-snug">{product.name}</p>
             <p className="text-xs text-muted-foreground">
               {product.amount}
-              {line.pfandCents > 0 ? ` · + ${formatEUR(line.pfandCents)} Pfand` : ""}
+              {line.pfandCents > 0 ? (
+                <>
+                  {" · + "}
+                  <TweenedEuro cents={line.pfandCents} className="font-normal" />
+                  {" Pfand"}
+                </>
+              ) : null}
             </p>
           </div>
-          <p className="shrink-0 text-sm font-bold tabular-nums">
-            {product.weighed ? "ca. " : ""}
-            {formatEUR(line.lineCents)}
+          <p className="shrink-0 text-sm font-bold">
+            <TweenedEuro cents={line.lineCents} prefix={product.weighed ? "ca. " : ""} />
           </p>
         </div>
         <QuantityStepper
           productId={product.id}
           productName={product.name}
           variant="outline"
+          frozenQty={frozen ? line.qty : undefined}
           className="h-9 self-start"
         />
       </div>

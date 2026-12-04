@@ -3,15 +3,15 @@
 import Link from "next/link"
 import { ShoppingBasket, Sparkles } from "lucide-react"
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet"
-import { formatEUR } from "@/lib/format"
 import { useShop } from "@/lib/shop-store"
-import { CartItemRow } from "@/components/cart/cart-item-row"
+import { CartLineList } from "@/components/cart/cart-line-list"
 import { CartListActions } from "@/components/cart/cart-list-actions"
+import { TweenedEuro } from "@/components/tweened-euro"
 import { MinimumProgress } from "@/components/deal-bar"
 
 export function CartDrawer() {
-  const { cartOpen, setCartOpen, totals, aiFillAdded } = useShop()
-  const hasItems = totals.lines.length > 0
+  const { cartOpen, setCartOpen, totals, leaving, aiFillAdded } = useShop()
+  const hasItems = totals.lines.length > 0 || leaving.length > 0
 
   return (
     <Sheet open={cartOpen} onOpenChange={setCartOpen}>
@@ -35,11 +35,7 @@ export function CartDrawer() {
         <div className="min-h-0 flex-1 overflow-y-auto px-4">
           {hasItems ? (
             <>
-              <ul className="divide-y">
-                {totals.lines.map((line) => (
-                  <CartItemRow key={line.product.id} line={line} />
-                ))}
-              </ul>
+              <CartLineList lines={totals.lines} leaving={leaving} />
               <CartListActions className="border-t py-4" />
             </>
           ) : (
@@ -57,9 +53,8 @@ export function CartDrawer() {
               <MinimumProgress tone="dark" live={false} />
               <div className="flex items-center justify-between">
                 <span className="text-white/80">Warenwert</span>
-                <span className="font-semibold tabular-nums">
-                  {totals.hasWeighed ? "ca. " : ""}
-                  {formatEUR(totals.subtotalCents)}
+                <span className="font-semibold">
+                  <TweenedEuro cents={totals.subtotalCents} prefix={totals.hasWeighed ? "ca. " : ""} />
                 </span>
               </div>
               <Link

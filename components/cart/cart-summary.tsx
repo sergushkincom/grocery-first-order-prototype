@@ -5,7 +5,7 @@ import { WEIGHED_RESERVE_RATE } from "@/config"
 import { MIN_ORDER_CENTS, type CartTotals } from "@/lib/pricing"
 import { formatEUR } from "@/lib/format"
 import { cn } from "@/lib/utils"
-import { Price } from "@/components/price"
+import { TweenedEuro, TweenedPrice } from "@/components/tweened-euro"
 import { DeliveryFeesDialog } from "@/components/cart/delivery-fees-dialog"
 import { Popover, PopoverContent, PopoverDescription, PopoverTitle, PopoverTrigger } from "@/components/ui/popover"
 
@@ -33,18 +33,18 @@ export function CartSummary({
         Zusammenfassung
       </h2>
       <dl className="mt-3 flex flex-col gap-1.5 text-sm">
-        <Row label="Warenwert" value={`${totals.hasWeighed ? "ca. " : ""}${formatEUR(totals.subtotalCents)}`} />
-        {totals.pfandCents > 0 && <Row label="Pfand" value={formatEUR(totals.pfandCents)} />}
+        <Row label="Warenwert" cents={totals.subtotalCents} prefix={totals.hasWeighed ? "ca. " : ""} />
+        {totals.pfandCents > 0 && <Row label="Pfand" cents={totals.pfandCents} />}
         <Row label="Lieferung" hint="erste Lieferung" info={<DeliveryFeesDialog />} value={formatEUR(totals.deliveryCents)} />
         {totals.minReached ? (
-          <Row label="Guthaben" value={`−${formatEUR(totals.creditCents)}`} valueClassName="text-[#8fd19e]" />
+          <Row label="Guthaben" cents={totals.creditCents} prefix="−" valueClassName="text-[#8fd19e]" />
         ) : (
           <Row label="Guthaben" hint={`ab ${formatEUR(MIN_ORDER_CENTS)}`} value="−" valueClassName="text-white/50" />
         )}
       </dl>
       <div className="mt-3 flex items-end justify-between border-t border-white/15 pt-3">
         <span className="font-semibold">Gesamt</span>
-        <Price cents={totals.totalCents} size="lg" approx={totals.hasWeighed} />
+        <TweenedPrice cents={totals.totalCents} size="lg" approx={totals.hasWeighed} />
       </div>
       {totals.hasWeighed && <WeighedNote totals={totals} showReserve={showReserveNote} />}
       {children}
@@ -92,12 +92,16 @@ function WeighedNote({ totals, showReserve }: { totals: CartTotals; showReserve:
 function Row({
   label,
   value,
+  cents,
+  prefix = "",
   hint,
   info,
   valueClassName,
 }: {
   label: string
-  value: string
+  value?: string
+  cents?: number
+  prefix?: string
   hint?: string
   info?: React.ReactNode
   valueClassName?: string
@@ -109,7 +113,9 @@ function Row({
         {hint && <span className="ml-0.5 text-xs text-white/50">({hint})</span>}
         {info}
       </dt>
-      <dd className={cn("font-medium tabular-nums", valueClassName)}>{value}</dd>
+      <dd className={cn("font-medium tabular-nums", valueClassName)}>
+        {cents === undefined ? value : <TweenedEuro cents={cents} prefix={prefix} />}
+      </dd>
     </div>
   )
 }

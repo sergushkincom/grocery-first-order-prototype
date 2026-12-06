@@ -1,9 +1,13 @@
 "use client"
 
-import { createContext, useCallback, useContext, useMemo, useState } from "react"
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
 import { MAX_QTY_PER_ITEM } from "@/config"
 import { getProduct } from "@/data/products"
-import { computeTotals, isDeliverablePostcode, pickAiFill, type Cart, type CartTotals } from "@/lib/pricing"
+import { toCents } from "@/lib/format"
+import { COLLAPSE_HOLD_MS } from "@/lib/cart-motion"
+import { prefersReducedMotion } from "@/lib/reduced-motion"
+import { computeTotals, isDeliverablePostcode, pickAiFill, type Cart, type CartLine, type CartTotals } from "@/lib/pricing"
+import { dismissRemovalToasts } from "@/components/cart/removal-toast"
 
 export type DeliveryStatus = "unknown" | "deliverable" | "not-deliverable"
 
@@ -27,6 +31,13 @@ type ShopContextValue = {
   setQuantity: (id: string, qty: number) => void
   increment: (id: string) => void
   decrement: (id: string) => void
+  /** Removes the line and, unless motion is reduced, keeps a collapsing copy for a moment. */
+  removeLine: (id: string) => CartLine | null
+  restoreLine: (line: CartLine) => void
+  /** Lines that just left the cart and are still collapsing. */
+  leaving: CartLine[]
+  /** Lines restored after the collapse finished, so the row can grow back. */
+  expandingIds: string[]
   clearCart: () => void
   postcode: string | null
   deliveryStatus: DeliveryStatus
@@ -48,8 +59,21 @@ type ShopContextValue = {
 
 const ShopContext = createContext<ShopContextValue | null>(null)
 
+function lineFor(id: string, qty: number): CartLine | null {
+  const product = getProduct(id)
+  if (!product || qty <= 0) return null
+  return {
+    product,
+    qty,
+    lineCents: toCents(product.price) * qty,
+    pfandCents: toCents(product.pfand ?? 0) * qty,
+  }
+}
+
 export function ShopProvider({ children }: { children: React.ReactNode }) {
   const [cart, setCart] = useState<Cart>({})
+  const [leaving, setLeaving] = useState<CartLine[]>([])
+  const [expandingIds, setExpandingIds] = useState<string[]>([])
   const [postcode, setPostcode] = useState<string | null>(null)
   const [welcomeOpen, setWelcomeOpen] = useState(true)
   const [cartOpen, setCartOpenState] = useState(false)
@@ -59,6 +83,38 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
   const [lastOrder, setLastOrder] = useState<PlacedOrder | null>(null)
 
   const totals = useMemo(() => computeTotals(cart), [cart])
+  const cartRef = useRef(cart)
+  const leavingRef = useRef(leaving)
+  const exitTimers = useRef(new Map<string, number>())
+
+  useLayoutEffect(() => {
+    cartRef.current = cart
+    leavingRef.current = leaving
+  }, [cart, leaving])
+
+  const clearExitTimer = useCallback((id: string) => {
+    const timer = exitTimers.current.get(id)
+    if (timer === undefined) return
+    window.clearTimeout(timer)
+    exitTimers.current.delete(id)
+  }, [])
+
+  const resetLines = useCallback(() => {
+    for (const timer of exitTimers.current.values()) window.clearTimeout(timer)
+    exitTimers.current.clear()
+    leavingRef.current = []
+    setLeaving([])
+    setExpandingIds([])
+    dismissRemovalToasts()
+  }, [])
+
+  useEffect(() => {
+    const timers = exitTimers.current
+    return () => {
+      for (const timer of timers.values()) window.clearTimeout(timer)
+    }
+  }, [])
+
   const deliveryStatus: DeliveryStatus =
     postcode === null ? "unknown" : isDeliverablePostcode(postcode) ? "deliverable" : "not-deliverable"
 
@@ -86,10 +142,71 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
     })
   }, [])
 
+  const removeLine = useCallback(
+    (id: string) => {
+      const qty = cartRef.current[id] ?? 0
+      const line = lineFor(id, qty)
+      if (!line) return null
+      const nextCart = { ...cartRef.current }
+      delete nextCart[id]
+      cartRef.current = nextCart
+      setCart((prev) => {
+        if ((prev[id] ?? 0) <= 0) return prev
+        const next = { ...prev }
+        delete next[id]
+        return next
+      })
+      clearExitTimer(id)
+      setExpandingIds((prev) => prev.filter((item) => item !== id))
+      if (prefersReducedMotion()) {
+        setLeaving((prev) => prev.filter((item) => item.product.id !== id))
+        return line
+      }
+      const nextLeaving = [...leavingRef.current.filter((item) => item.product.id !== id), line]
+      leavingRef.current = nextLeaving
+      setLeaving(nextLeaving)
+      const timer = window.setTimeout(() => {
+        exitTimers.current.delete(id)
+        setLeaving((prev) => prev.filter((item) => item.product.id !== id))
+      }, COLLAPSE_HOLD_MS)
+      exitTimers.current.set(id, timer)
+      return line
+    },
+    [clearExitTimer],
+  )
+
+  const restoreLine = useCallback(
+    (line: CartLine) => {
+      const id = line.product.id
+      const stillVisible = leavingRef.current.some((item) => item.product.id === id)
+      clearExitTimer(id)
+      const nextLeaving = leavingRef.current.filter((item) => item.product.id !== id)
+      leavingRef.current = nextLeaving
+      setLeaving(nextLeaving)
+      if ((cartRef.current[id] ?? 0) <= 0) {
+        cartRef.current = { ...cartRef.current, [id]: line.qty }
+        setCart((prev) => ((prev[id] ?? 0) > 0 ? prev : { ...prev, [id]: line.qty }))
+      }
+      if (stillVisible || prefersReducedMotion()) {
+        setExpandingIds((prev) => prev.filter((item) => item !== id))
+        return
+      }
+      setExpandingIds((prev) => (prev.includes(id) ? prev : [...prev, id]))
+      const timer = window.setTimeout(() => {
+        exitTimers.current.delete(id)
+        setExpandingIds((prev) => prev.filter((item) => item !== id))
+      }, COLLAPSE_HOLD_MS)
+      exitTimers.current.set(id, timer)
+    },
+    [clearExitTimer],
+  )
+
   const clearCart = useCallback(() => {
+    cartRef.current = {}
     setCart({})
     setAiFillAdded(null)
-  }, [])
+    resetLines()
+  }, [resetLines])
 
   const checkPostcode = useCallback((value: string) => {
     setPostcode(value)
@@ -126,10 +243,15 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
 
   const cancelAiFill = useCallback(() => setAiSuggestion(null), [])
 
-  const placeOrder = useCallback((order: PlacedOrder) => {
-    setLastOrder(order)
-    setCart({})
-  }, [])
+  const placeOrder = useCallback(
+    (order: PlacedOrder) => {
+      setLastOrder(order)
+      cartRef.current = {}
+      setCart({})
+      resetLines()
+    },
+    [resetLines],
+  )
 
   const value: ShopContextValue = {
     cart,
@@ -137,6 +259,10 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
     setQuantity,
     increment,
     decrement,
+    removeLine,
+    restoreLine,
+    leaving,
+    expandingIds,
     clearCart,
     postcode,
     deliveryStatus,

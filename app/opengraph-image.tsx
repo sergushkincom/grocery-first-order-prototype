@@ -1,6 +1,9 @@
 import { ImageResponse } from 'next/og'
 
 // Preview card for shared links (LinkedIn, X, Slack, messengers).
+// Generated once at build time; static export has no image route at runtime.
+export const dynamic = 'force-static'
+
 export const alt =
   'Grocery first-order prototype: show the deal before the cart — minimum order, delivery fee and next slot up front'
 export const size = { width: 1200, height: 630 }

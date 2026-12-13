@@ -1,4 +1,3 @@
-import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Inter } from 'next/font/google'
 import { Toaster } from 'sonner'
@@ -13,12 +12,17 @@ import './globals.css'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
 
+const siteUrl = 'https://grocery-first-order-prototype.pages.dev'
+
 const title = 'Grocery first-order prototype – show the deal before the cart'
 const description =
   'A clickable prototype of a first order in an online grocery shop in Germany: minimum order, delivery fee, next slot and final price are shown before the cart and stay visible until checkout. Mock data only.'
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://grocery-first-order-prototype.vercel.app'),
+  metadataBase: new URL(siteUrl),
+  alternates: {
+    canonical: '/',
+  },
   title,
   description,
   generator: 'v0.app',
@@ -59,8 +63,6 @@ export default function RootLayout({
           <AiFillPanel />
         </ShopProvider>
         <Toaster position="bottom-center" style={{ fontFamily: 'inherit' }} />
-
-        {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>
   )

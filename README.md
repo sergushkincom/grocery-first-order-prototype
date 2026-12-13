@@ -4,7 +4,7 @@ A clickable prototype of a first-order flow for an online grocery shop in German
 
 Relevant for grocery-delivery and quick-commerce products, where the first order decides whether a customer comes back.
 
-**Live:** https://grocery-first-order-prototype.vercel.app — works on desktop and mobile. To test delivery, tap the "80331" hint in the first window.
+**Live:** https://grocery-first-order-prototype.pages.dev — works on desktop and mobile. To test delivery, tap the "80331" hint in the first window. https://grocery-first-order-prototype.vercel.app still works for now.
 
 **Case study:** [Design Case Study #12 — First order: show the deal before the cart](https://dribbble.com/shots/27878569-Design-Case-Study-12-First-Order-Show-the-Deal-Before-Cart) on Dribbble
 

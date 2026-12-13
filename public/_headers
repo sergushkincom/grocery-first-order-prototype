@@ -1,0 +1,4 @@
+# The Open Graph route is prerendered to an extensionless file. Set the
+# image type here because static hosting does not keep the route's contentType.
+/opengraph-image
+  Content-Type: image/png

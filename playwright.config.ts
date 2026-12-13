@@ -1,7 +1,9 @@
 import { defineConfig, devices } from "@playwright/test"
 
-// CI builds first, then starts the production server. Locally one command does both.
-const command = process.env.CI ? "pnpm start" : "pnpm build && pnpm start"
+// CI builds first, then serves the static export in `out`. Locally one command does both.
+const command = process.env.CI
+  ? "node scripts/serve-out.mjs"
+  : "pnpm build && node scripts/serve-out.mjs"
 
 export default defineConfig({
   testDir: "e2e",

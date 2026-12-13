@@ -6,6 +6,8 @@ Cart quantity, line totals, the cart total and row removal are animated in `lib/
 
 Checks: `pnpm run typecheck`, `pnpm run lint`, `pnpm run test`, `pnpm run build`, `pnpm run test:e2e`.
 
+Hosting is Cloudflare Pages at https://grocery-first-order-prototype.pages.dev. Static export only: build command `pnpm run build`, output directory `out`. The old https://grocery-first-order-prototype.vercel.app deployment stays up for now. No server code.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

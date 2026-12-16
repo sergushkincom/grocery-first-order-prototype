@@ -8,6 +8,7 @@ import { SiteFooter } from '@/components/site-footer'
 import { CartDrawer } from '@/components/cart/cart-drawer'
 import { WelcomeModal } from '@/components/welcome-modal'
 import { AiFillPanel } from '@/components/ai-fill-panel'
+import { ShopTourProvider } from '@/components/shop-tour'
 import './globals.css'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
@@ -54,13 +55,15 @@ export default function RootLayout({
     <html lang="de" className={inter.variable}>
       <body className="flex min-h-dvh flex-col antialiased">
         <ShopProvider>
-          <PromoStrip />
-          <SiteHeader />
-          <main className="flex-1">{children}</main>
-          <SiteFooter />
-          <CartDrawer />
-          <WelcomeModal />
-          <AiFillPanel />
+          <ShopTourProvider>
+            <PromoStrip />
+            <SiteHeader />
+            <main className="flex-1">{children}</main>
+            <SiteFooter />
+            <CartDrawer />
+            <WelcomeModal />
+            <AiFillPanel />
+          </ShopTourProvider>
         </ShopProvider>
         <Toaster position="bottom-center" style={{ fontFamily: 'inherit' }} />
       </body>

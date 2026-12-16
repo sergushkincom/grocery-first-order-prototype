@@ -43,13 +43,16 @@ function DialogContent({
   className,
   children,
   showCloseButton = true,
+  hideOverlay = false,
   ...props
 }: DialogPrimitive.Popup.Props & {
   showCloseButton?: boolean
+  /** Tour spotlight already dims the page. */
+  hideOverlay?: boolean
 }) {
   return (
     <DialogPortal>
-      <DialogOverlay />
+      {hideOverlay ? null : <DialogOverlay />}
       <DialogPrimitive.Popup
         data-slot="dialog-content"
         className={cn(

@@ -52,7 +52,7 @@ function useReachedGlow(minReached: boolean) {
 
 export function DealBar() {
   return (
-    <div className="border-t bg-secondary/60">
+    <div data-tour="deals" className="border-t bg-secondary/60">
       <div className="mx-auto flex max-w-[1440px] flex-col gap-2 px-4 py-2 text-sm md:flex-row md:items-center md:justify-between md:gap-6 lg:px-8">
         <DeliveryInfo />
         <MinimumProgress className="md:min-w-[30rem] md:max-w-2xl md:flex-1" />
@@ -160,6 +160,7 @@ export function MinimumProgress({
           <button
             type="button"
             onClick={suggestAiFill}
+            data-tour={live && !dark ? "ai-fill-trigger" : undefined}
             className={cn(
               "flex shrink-0 items-center gap-1 text-xs font-semibold underline underline-offset-4",
               dark ? "mt-0.5 text-primary hover:text-primary/80" : "text-secondary-foreground hover:text-foreground",
@@ -170,7 +171,13 @@ export function MinimumProgress({
           </button>
         )}
       </div>
-      <MinimumMeter progress={totals.progress} reached={totals.minReached} glowing={glowing} tone={tone} />
+      <MinimumMeter
+        progress={totals.progress}
+        reached={totals.minReached}
+        glowing={glowing}
+        tone={tone}
+        tourTarget={live && !dark ? "meter" : undefined}
+      />
     </div>
   )
 }

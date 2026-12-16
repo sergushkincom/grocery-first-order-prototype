@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react"
 import { Sparkles } from "lucide-react"
+import { useShopTour } from "@/components/shop-tour"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { getProduct, type Product } from "@/data/products"
@@ -23,10 +24,27 @@ function groupSuggestion(picks: string[]): SuggestedLine[] {
 
 export function AiFillPanel() {
   const { aiSuggestion, cancelAiFill } = useShop()
+  const tour = useShopTour()
+  const spotlight = tour.open && tour.stepId === "ai-fill"
 
   return (
-    <Dialog open={aiSuggestion !== null} onOpenChange={(open) => !open && cancelAiFill()}>
-      <DialogContent className="sm:max-w-md">
+    <Dialog
+      open={aiSuggestion !== null}
+      modal={!spotlight}
+      disablePointerDismissal={spotlight}
+      onOpenChange={(open) => {
+        if (!open) cancelAiFill()
+      }}
+    >
+      <DialogContent
+        data-tour={spotlight ? "ai-fill" : undefined}
+        hideOverlay={spotlight}
+        showCloseButton={!spotlight}
+        inert={spotlight ? true : undefined}
+        initialFocus={spotlight ? (tour.contentRef as React.RefObject<HTMLElement | null>) : undefined}
+        finalFocus={spotlight ? (tour.contentRef as React.RefObject<HTMLElement | null>) : undefined}
+        className="sm:max-w-md"
+      >
         {aiSuggestion && <AiFillForm key={aiSuggestion.join(",")} picks={aiSuggestion} />}
       </DialogContent>
     </Dialog>

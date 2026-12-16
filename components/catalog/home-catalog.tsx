@@ -5,6 +5,7 @@ import { CATEGORIES, PRODUCTS, type CategoryId } from "@/data/products"
 import { useShop } from "@/lib/shop-store"
 import { CategoryTiles } from "@/components/catalog/category-tiles"
 import { ProductCard } from "@/components/catalog/product-card"
+import { ShopTourButton } from "@/components/shop-tour"
 
 export function HomeCatalog() {
   const { search, setSearch } = useShop()
@@ -20,6 +21,7 @@ export function HomeCatalog() {
 
   return (
     <div className="flex flex-col gap-8">
+      <ShopTourButton />
       <section aria-labelledby="categories-title">
         <h2 id="categories-title" className="mb-3 text-lg font-bold">
           Kategorien

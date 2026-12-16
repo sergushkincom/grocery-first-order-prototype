@@ -13,10 +13,12 @@ type MinimumMeterProps = {
   tone: "light" | "dark"
   /** Toast copy is decorative. The deal bar keeps the named progress bar. */
   decorative?: boolean
+  /** Marks the deal-bar meter so the shop tour can spotlight it. */
+  tourTarget?: string
 }
 
 /** The thin bar that fills toward the minimum. The glow class is added for one crossing. */
-export function MinimumMeter({ progress, reached, glowing, tone, decorative = false }: MinimumMeterProps) {
+export function MinimumMeter({ progress, reached, glowing, tone, decorative = false, tourTarget }: MinimumMeterProps) {
   const dark = tone === "dark"
   const clamped = Math.min(1, Math.max(0, progress))
   const style = { "--threshold-glow-color": GLOW_COLOR[tone] } as CSSProperties
@@ -29,6 +31,7 @@ export function MinimumMeter({ progress, reached, glowing, tone, decorative = fa
       aria-valuemin={decorative ? undefined : 0}
       aria-valuemax={decorative ? undefined : 100}
       aria-valuenow={decorative ? undefined : Math.round(clamped * 100)}
+      data-tour={tourTarget}
       className="relative h-[6px]"
       style={style}
     >

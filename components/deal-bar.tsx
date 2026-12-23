@@ -82,6 +82,7 @@ function DeliveryInfo() {
       <button
         type="button"
         onClick={() => setWelcomeOpen(true)}
+        data-postcode-button
         className="flex items-center gap-1.5 font-semibold underline-offset-4 hover:underline"
         aria-label={`Postleitzahl ${postcode} ändern`}
       >

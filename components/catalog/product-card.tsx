@@ -7,6 +7,7 @@ import { formatEUR, toCents } from "@/lib/format"
 import { flyProductToCart } from "@/components/cart-flight"
 import { Price } from "@/components/price"
 import { QuantityStepper } from "@/components/quantity-stepper"
+import { useShop } from "@/lib/shop-store"
 import { cn } from "@/lib/utils"
 
 function DiscountPill({ label, className }: { label: string; className?: string }) {
@@ -24,6 +25,7 @@ function DiscountPill({ label, className }: { label: string; className?: string 
 
 export function ProductCard({ product }: { product: Product }) {
   const title = `${product.name}, ${product.amount}`
+  const { askPostcodeOnce } = useShop()
   const thumbnailRef = useRef<HTMLDivElement>(null)
 
   return (
@@ -74,6 +76,8 @@ export function ProductCard({ product }: { product: Product }) {
               onAdded={() => {
                 const thumbnail = thumbnailRef.current
                 if (thumbnail) flyProductToCart(thumbnail, product.image)
+                // The item is already in the cart, so closing the window either way keeps it.
+                askPostcodeOnce(thumbnail?.closest("article") ?? null)
               }}
             />
           </div>

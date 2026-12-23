@@ -1,8 +1,18 @@
 # Project
 
-A clickable prototype of a first grocery order. Sample products and sample prices, no real checkout. The deal stays on screen from the first window through payment: the minimum order, the delivery fee, the next slot, and the total.
+A clickable prototype of a first grocery order. Sample products and sample prices, no real checkout. The deal stays on screen from the first look through payment: the minimum order, the delivery fee, the next slot, and the total.
 
 Numbers live in `config.ts`. Cart math lives in `lib/pricing.ts`. The bottle deposit does not count toward the minimum.
+
+## The offer and the postcode
+
+The shop opens without a window on top of it. `components/welcome-banner.tsx` shows the starting credit in the page; the minimum order and the free first delivery are already in the deal bar, so the banner does not repeat them. It leaves once a postcode has been checked.
+
+The postcode window opens from the banner, from the deal bar, or by itself on the first add from the catalog. That item goes into the cart before the window opens, so confirming, "Später", Escape and an undeliverable postcode all keep it. The window opens by itself at most once per visit, and not at all if the visitor has already opened it. After closing, focus goes to the quantity control of that product.
+
+It used to open on page load, which hid the shop before anyone had seen it.
+
+"Mit KI auffüllen" does not trigger the question, because it already opens the cart.
 
 ## Crossing the minimum
 

@@ -44,6 +44,10 @@ type ShopContextValue = {
   checkPostcode: (postcode: string) => DeliveryStatus
   welcomeOpen: boolean
   setWelcomeOpen: (open: boolean) => void
+  /** Opens the postcode window on the first catalog add, and only if it has not been open before. */
+  askPostcodeOnce: (card: HTMLElement | null) => void
+  /** Product card whose add opened the postcode window, so focus can go back to it. */
+  askedFromCard: React.RefObject<HTMLElement | null>
   cartOpen: boolean
   setCartOpen: (open: boolean) => void
   search: string
@@ -75,7 +79,7 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
   const [leaving, setLeaving] = useState<CartLine[]>([])
   const [expandingIds, setExpandingIds] = useState<string[]>([])
   const [postcode, setPostcode] = useState<string | null>(null)
-  const [welcomeOpen, setWelcomeOpen] = useState(true)
+  const [welcomeOpen, setWelcomeOpenState] = useState(false)
   const [cartOpen, setCartOpenState] = useState(false)
   const [search, setSearch] = useState("")
   const [aiFillAdded, setAiFillAdded] = useState<string[] | null>(null)
@@ -85,6 +89,8 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
   const totals = useMemo(() => computeTotals(cart), [cart])
   const cartRef = useRef(cart)
   const leavingRef = useRef(leaving)
+  const postcodeAsked = useRef(false)
+  const askedFromCard = useRef<HTMLElement | null>(null)
   const exitTimers = useRef(new Map<string, number>())
 
   useLayoutEffect(() => {
@@ -213,6 +219,23 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
     return isDeliverablePostcode(value) ? "deliverable" : "not-deliverable"
   }, [])
 
+  const setWelcomeOpen = useCallback((open: boolean) => {
+    if (open) {
+      postcodeAsked.current = true
+      askedFromCard.current = null
+    }
+    setWelcomeOpenState(open)
+  }, [])
+
+  const askPostcodeOnce = useCallback(
+    (card: HTMLElement | null) => {
+      if (postcodeAsked.current) return
+      setWelcomeOpen(true)
+      askedFromCard.current = card
+    },
+    [setWelcomeOpen],
+  )
+
   const setCartOpen = useCallback((open: boolean) => {
     setCartOpenState(open)
     if (!open) setAiFillAdded(null)
@@ -269,6 +292,8 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
     checkPostcode,
     welcomeOpen,
     setWelcomeOpen,
+    askPostcodeOnce,
+    askedFromCard,
     cartOpen,
     setCartOpen,
     search,

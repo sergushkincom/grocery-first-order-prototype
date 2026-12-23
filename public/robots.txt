@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://grocery-first-order-prototype.pages.dev/sitemap.xml
+Sitemap: https://grocery.sergushkin.dev/sitemap.xml

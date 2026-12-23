@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://grocery-first-order-prototype.pages.dev/</loc>
+    <loc>https://grocery.sergushkin.dev/</loc>
   </url>
   <url>
-    <loc>https://grocery-first-order-prototype.pages.dev/warenkorb</loc>
+    <loc>https://grocery.sergushkin.dev/warenkorb</loc>
   </url>
   <url>
-    <loc>https://grocery-first-order-prototype.pages.dev/kasse</loc>
+    <loc>https://grocery.sergushkin.dev/kasse</loc>
   </url>
   <url>
-    <loc>https://grocery-first-order-prototype.pages.dev/bestaetigung</loc>
+    <loc>https://grocery.sergushkin.dev/bestaetigung</loc>
   </url>
 </urlset>

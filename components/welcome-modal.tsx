@@ -15,13 +15,20 @@ const TEST_POSTCODES = [
 ]
 
 export function WelcomeModal() {
-  const { welcomeOpen, setWelcomeOpen, postcode, deliveryStatus, checkPostcode } = useShop()
+  const { welcomeOpen, setWelcomeOpen, postcode, deliveryStatus, checkPostcode, askedFromCard } = useShop()
   const [value, setValue] = useState(postcode ?? "")
   const [error, setError] = useState<string | null>(null)
   const [editing, setEditing] = useState(true)
 
   const showResult = !editing && deliveryStatus !== "unknown"
   const close = () => setWelcomeOpen(false)
+
+  /** The "+" that was tapped is now a stepper, and the banner leaves once the postcode is known. */
+  function returnFocus() {
+    const stepper = askedFromCard.current?.querySelector<HTMLElement>("[role='group'] button:last-of-type")
+    if (stepper) return stepper
+    return deliveryStatus === "unknown" ? true : document.querySelector<HTMLElement>("[data-postcode-button]")
+  }
 
   function runCheck(code: string) {
     const trimmed = code.trim()
@@ -52,7 +59,7 @@ export function WelcomeModal() {
         if (open) setEditing(deliveryStatus === "unknown")
       }}
     >
-      <DialogContent className="gap-0 overflow-hidden p-0 sm:max-w-md">
+      <DialogContent finalFocus={returnFocus} className="gap-0 overflow-hidden p-0 sm:max-w-md">
         <div className="bg-primary px-6 pb-6 pt-7 text-primary-foreground">
           <div className="flex items-center gap-2 text-sm font-semibold">
             <Gift className="size-4" aria-hidden="true" />

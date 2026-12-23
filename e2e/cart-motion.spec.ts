@@ -2,6 +2,7 @@ import { expect, test, type Page } from "@playwright/test"
 
 async function startShopping(page: Page) {
   await page.goto("/")
+  await page.getByRole("button", { name: "Guthaben sichern & Lieferung prüfen" }).click()
   await page.getByRole("button", { name: "80331 eintragen und prüfen (Liefergebiet)" }).click()
   await page.getByRole("button", { name: "Jetzt einkaufen" }).click()
 }

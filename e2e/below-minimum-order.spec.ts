@@ -50,6 +50,7 @@ test("postcode 80331 blocks ordering below the minimum, then allows it", async (
   test.setTimeout(60_000)
   await page.goto("/")
 
+  await page.getByRole("button", { name: "Guthaben sichern & Lieferung prüfen" }).click()
   await page.getByRole("button", { name: "80331 eintragen und prüfen (Liefergebiet)" }).click()
   await expect(page.getByText("Super, wir liefern nach 80331 München!")).toBeVisible()
   await page.getByRole("button", { name: "Jetzt einkaufen" }).click()

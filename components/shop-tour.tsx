@@ -389,9 +389,8 @@ function ShopTourOverlay({
 }
 
 export function ShopTourButton() {
-  const { welcomeOpen } = useShop()
   const { open, start, launcherRef } = useShopTour()
-  if (welcomeOpen || open) return null
+  if (open) return null
 
   return (
     <button

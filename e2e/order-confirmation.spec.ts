@@ -16,6 +16,7 @@ async function addProduct(page: Page, name: string, times: number) {
 test("reduced motion shows the finished confirmation immediately", async ({ page }) => {
   test.setTimeout(60_000)
   await page.goto("/")
+  await page.getByRole("button", { name: "Guthaben sichern & Lieferung prüfen" }).click()
   await page.getByRole("button", { name: "80331 eintragen und prüfen (Liefergebiet)" }).click()
   await page.getByRole("button", { name: "Jetzt einkaufen" }).click()
 

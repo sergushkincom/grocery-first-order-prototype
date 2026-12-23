@@ -12,18 +12,15 @@ async function box(locator: Locator) {
   return value
 }
 
-async function dismissWelcome(page: Page) {
+async function openShop(page: Page) {
   await page.goto("/")
-  await page.getByRole("button", { name: "Später" }).click()
+  await expect(page.getByRole("dialog")).toHaveCount(0)
   await expect(page.getByRole("button", { name: "Zeig mir den Shop" })).toBeVisible()
 }
 
 test("guided tour spotlights the deal, the meter and the AI fill panel", async ({ page }) => {
   test.setTimeout(60_000)
-  await page.goto("/")
-  await expect(page.getByRole("button", { name: "Zeig mir den Shop" })).toHaveCount(0)
-
-  await dismissWelcome(page)
+  await openShop(page)
   await page.getByRole("button", { name: "Zeig mir den Shop" }).click()
 
   const tour = page.locator("[data-step]")
@@ -70,7 +67,7 @@ test("guided tour spotlights the deal, the meter and the AI fill panel", async (
 
 test("reduced motion jumps the spotlight instead of gliding", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" })
-  await dismissWelcome(page)
+  await openShop(page)
   await page.getByRole("button", { name: "Zeig mir den Shop" }).click()
 
   const spot = page.locator("[data-tour-spotlight]")

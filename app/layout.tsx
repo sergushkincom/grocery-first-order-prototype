@@ -13,7 +13,7 @@ import './globals.css'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
 
-const siteUrl = 'https://grocery-first-order-prototype.pages.dev'
+const siteUrl = 'https://grocery.sergushkin.dev'
 
 const title = 'Grocery first-order prototype – show the deal before the cart'
 const description =

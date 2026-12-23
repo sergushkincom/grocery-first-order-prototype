@@ -39,7 +39,7 @@ The check is drawn on as a line, then Lieferung, Adresse, Zahlung and Gesamt fad
 
 ## Hosting
 
-Cloudflare Pages at https://grocery-first-order-prototype.pages.dev. Static export only. Build command `pnpm run build`, output directory `out`. The old https://grocery-first-order-prototype.vercel.app URL stays up for now. No server code.
+Cloudflare Pages at https://grocery.sergushkin.dev. Static export only. Build command `pnpm run build`, output directory `out`. No server code.
 
 ## Checks
 

@@ -35,6 +35,10 @@ Pressing + or − rolls that digit up or down. The line total and the cart total
 
 The roll and the measured collapse follow the number stepper and show-more in [interior](https://github.com/ddoemonn/interior) (MIT).
 
+## Search
+
+Typing in the header filters the catalog by product name. While a query is active, the matching part of each name is marked. If nothing matches, the catalog shows the query, a reset button, and four popular products that can go into the cart in one click.
+
 ## Adding a product
 
 Adding from the catalog sends a small copy of the thumbnail along a short curve into the cart icon. The cart counter bumps when the copy lands. The curve ends on the cart icon, above the deal bar, so it does not replay or retarget the glow or the truck-to-check. Those still run on their own when the goods value crosses the minimum, including on the same add.

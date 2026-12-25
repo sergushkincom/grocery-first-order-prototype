@@ -5,6 +5,7 @@ import Image from "next/image"
 import type { Product } from "@/data/products"
 import { formatEUR, toCents } from "@/lib/format"
 import { flyProductToCart } from "@/components/cart-flight"
+import { HighlightedName } from "@/components/catalog/highlighted-name"
 import { Price } from "@/components/price"
 import { QuantityStepper } from "@/components/quantity-stepper"
 import { useShop } from "@/lib/shop-store"
@@ -23,8 +24,7 @@ function DiscountPill({ label, className }: { label: string; className?: string 
   )
 }
 
-export function ProductCard({ product }: { product: Product }) {
-  const title = `${product.name}, ${product.amount}`
+export function ProductCard({ product, highlightQuery = "" }: { product: Product; highlightQuery?: string }) {
   const { askPostcodeOnce } = useShop()
   const thumbnailRef = useRef<HTMLDivElement>(null)
 
@@ -51,7 +51,10 @@ export function ProductCard({ product }: { product: Product }) {
       </div>
 
       <div className="mt-3 flex flex-1 flex-col">
-        <h3 className="text-sm font-medium leading-snug text-pretty">{title}</h3>
+        <h3 className="text-sm font-medium leading-snug text-pretty">
+          <HighlightedName name={product.name} query={highlightQuery} />
+          {`, ${product.amount}`}
+        </h3>
         <p className="mt-1 text-xs text-muted-foreground">
           {product.unitPrice}
           {product.pfand ? ` · zzgl. ${formatEUR(toCents(product.pfand))} Pfand` : ""}

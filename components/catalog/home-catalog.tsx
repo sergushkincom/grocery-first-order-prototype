@@ -5,6 +5,7 @@ import { CATEGORIES, PRODUCTS, type CategoryId } from "@/data/products"
 import { useShop } from "@/lib/shop-store"
 import { CategoryTiles } from "@/components/catalog/category-tiles"
 import { ProductCard } from "@/components/catalog/product-card"
+import { SearchEmptyState } from "@/components/catalog/search-empty-state"
 import { ShopTourButton } from "@/components/shop-tour"
 import { WelcomeBanner } from "@/components/welcome-banner"
 
@@ -55,24 +56,18 @@ export function HomeCatalog() {
           <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
             {products.map((product) => (
               <li key={product.id} className="flex">
-                <ProductCard product={product} />
+                <ProductCard product={product} highlightQuery={query} />
               </li>
             ))}
           </ul>
         ) : (
-          <div className="rounded-xl bg-card p-8 text-center">
-            <p className="font-semibold">Keine Produkte gefunden.</p>
-            <button
-              type="button"
-              onClick={() => {
-                setSearch("")
-                setCategory(null)
-              }}
-              className="mt-2 text-sm font-semibold text-secondary-foreground underline underline-offset-4"
-            >
-              Alle Produkte anzeigen
-            </button>
-          </div>
+          <SearchEmptyState
+            query={search}
+            onReset={() => {
+              setSearch("")
+              setCategory(null)
+            }}
+          />
         )}
       </section>
     </div>

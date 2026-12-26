@@ -1,4 +1,5 @@
 import { ArrowUpRight, BookOpenIcon } from "lucide-react"
+import { RestartDemoButton } from "@/components/restart-demo-button"
 
 const REPO = "https://github.com/sergushkincom/grocery-first-order-prototype"
 const link =
@@ -29,7 +30,8 @@ export function SiteFooter() {
     <footer className="sticky bottom-0 z-20 mt-12 border-t bg-muted max-lg:[body:has([data-mobile-summary-bar])_&]:static max-lg:[body:has([data-mobile-summary-bar])_&]:pb-24">
       <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-x-4 gap-y-1.5 px-4 py-2.5 text-xs text-muted-foreground lg:px-8">
         <p>Design prototype · Clickable prototype with sample data. No real orders or payments.</p>
-        <nav aria-label="About this project" className="flex items-center gap-4 max-sm:w-full max-sm:justify-between">
+        <nav aria-label="About this project" className="flex flex-wrap items-center gap-x-4 gap-y-1.5 max-sm:w-full max-sm:justify-between">
+          <RestartDemoButton className={link} />
           {LINKS.map(({ label, href, Icon }) => (
             <a key={label} href={href} target="_blank" rel="noreferrer" className={link}>
               <Icon aria-hidden="true" className="size-3.5" />

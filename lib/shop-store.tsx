@@ -1,12 +1,13 @@
 "use client"
 
-import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react"
 import { MAX_QTY_PER_ITEM } from "@/config"
 import { getProduct } from "@/data/products"
 import { toCents } from "@/lib/format"
 import { COLLAPSE_HOLD_MS } from "@/lib/cart-motion"
 import { prefersReducedMotion } from "@/lib/reduced-motion"
 import { computeTotals, isDeliverablePostcode, pickAiFill, type Cart, type CartLine, type CartTotals } from "@/lib/pricing"
+import { EMPTY_SHOP, readSavedShop, writeSavedShop, type SavedShop } from "@/lib/saved-shop"
 import { dismissRemovalToasts } from "@/components/cart/removal-toast"
 
 export type DeliveryStatus = "unknown" | "deliverable" | "not-deliverable"
@@ -26,6 +27,8 @@ export type PlacedOrder = {
 }
 
 type ShopContextValue = {
+  /** False in the prerendered page and while it hydrates, before the saved cart could be read. */
+  ready: boolean
   cart: Cart
   totals: CartTotals
   setQuantity: (id: string, qty: number) => void
@@ -59,6 +62,8 @@ type ShopContextValue = {
   cancelAiFill: () => void
   lastOrder: PlacedOrder | null
   placeOrder: (order: PlacedOrder) => void
+  /** Forgets everything, on screen and in the browser, so the demo starts like a first visit. */
+  restartDemo: () => void
 }
 
 const ShopContext = createContext<ShopContextValue | null>(null)
@@ -74,11 +79,50 @@ function lineFor(id: string, qty: number): CartLine | null {
   }
 }
 
+const subscribeToNothing = () => () => {}
+
+/**
+ * The pages are prerendered with an empty cart. Once the browser takes over, a saved cart mounts a
+ * fresh session under a new key, so the restored total does not play the threshold glow or the
+ * rolling digits, and the checkout form starts with the saved postcode.
+ */
 export function ShopProvider({ children }: { children: React.ReactNode }) {
-  const [cart, setCart] = useState<Cart>({})
+  const ready = useSyncExternalStore(
+    subscribeToNothing,
+    () => true,
+    () => false,
+  )
+  const [restarts, setRestarts] = useState(0)
+  const saved = useMemo(() => (ready && restarts === 0 ? readSavedShop() : EMPTY_SHOP), [ready, restarts])
+  const restored = saved.postcode !== null || Object.keys(saved.cart).length > 0
+
+  const restartDemo = useCallback(() => {
+    dismissRemovalToasts()
+    setRestarts((count) => count + 1)
+  }, [])
+
+  return (
+    <ShopSession key={`${restarts}-${restored}`} ready={ready} initial={saved} restartDemo={restartDemo}>
+      {children}
+    </ShopSession>
+  )
+}
+
+function ShopSession({
+  ready,
+  initial,
+  restartDemo,
+  children,
+}: {
+  ready: boolean
+  initial: SavedShop
+  restartDemo: () => void
+  children: React.ReactNode
+}) {
+  const [cart, setCart] = useState<Cart>(initial.cart)
   const [leaving, setLeaving] = useState<CartLine[]>([])
   const [expandingIds, setExpandingIds] = useState<string[]>([])
-  const [postcode, setPostcode] = useState<string | null>(null)
+  const [postcode, setPostcode] = useState<string | null>(initial.postcode)
   const [welcomeOpen, setWelcomeOpenState] = useState(false)
   const [cartOpen, setCartOpenState] = useState(false)
   const [search, setSearch] = useState("")
@@ -89,7 +133,8 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
   const totals = useMemo(() => computeTotals(cart), [cart])
   const cartRef = useRef(cart)
   const leavingRef = useRef(leaving)
-  const postcodeAsked = useRef(false)
+  // A returning visitor with a cart has seen the postcode window already.
+  const postcodeAsked = useRef(initial.postcode !== null || Object.keys(initial.cart).length > 0)
   const askedFromCard = useRef<HTMLElement | null>(null)
   const exitTimers = useRef(new Map<string, number>())
 
@@ -97,6 +142,10 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
     cartRef.current = cart
     leavingRef.current = leaving
   }, [cart, leaving])
+
+  useEffect(() => {
+    if (ready) writeSavedShop({ cart, postcode })
+  }, [ready, cart, postcode])
 
   const clearExitTimer = useCallback((id: string) => {
     const timer = exitTimers.current.get(id)
@@ -277,6 +326,7 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
   )
 
   const value: ShopContextValue = {
+    ready,
     cart,
     totals,
     setQuantity,
@@ -305,6 +355,7 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
     cancelAiFill,
     lastOrder,
     placeOrder,
+    restartDemo,
   }
 
   return <ShopContext.Provider value={value}>{children}</ShopContext.Provider>

@@ -5,6 +5,7 @@ import Link from "next/link"
 import { ArrowLeft } from "lucide-react"
 import { CATEGORIES } from "@/data/products"
 import { useShop } from "@/lib/shop-store"
+import { cn } from "@/lib/utils"
 import { CartLineList, CollapsingSection } from "@/components/cart/cart-line-list"
 import { CartListActions } from "@/components/cart/cart-list-actions"
 import { CartSummary } from "@/components/cart/cart-summary"
@@ -13,7 +14,7 @@ import { MobileSummaryBar } from "@/components/cart/mobile-summary-bar"
 import { Switch } from "@/components/ui/switch"
 
 export function CartPageContent() {
-  const { totals, leaving } = useShop()
+  const { ready, totals, leaving } = useShop()
   const [grouped, setGrouped] = useState(true)
   const groups = CATEGORIES.map((category) => ({
     category,
@@ -72,7 +73,8 @@ export function CartPageContent() {
             <CartListActions />
           </div>
         ) : (
-          <section aria-label="Artikel" className="rounded-xl bg-card px-4 py-16 text-center ring-1 ring-border sm:px-6">
+          // Kept out of sight until the saved cart is read, because "empty" could be wrong.
+          <section aria-label="Artikel" className={cn("rounded-xl bg-card px-4 py-16 text-center ring-1 ring-border sm:px-6", !ready && "invisible")}>
             <p className="font-semibold">Dein Warenkorb ist noch leer.</p>
             <Link href="/" className="mt-2 inline-block text-sm font-semibold text-secondary-foreground underline underline-offset-4">
               Zu den Produkten

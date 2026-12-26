@@ -35,6 +35,12 @@ Pressing + or − rolls that digit up or down. The line total and the cart total
 
 The roll and the measured collapse follow the number stepper and show-more in [interior](https://github.com/ddoemonn/interior) (MIT).
 
+## Coming back
+
+The cart and the postcode are kept in this browser (`lib/saved-shop.ts`), so a reload or a closed tab does not empty the shop. Placing an order empties the saved cart too. Names, addresses, emails and payment choices are never saved. Products that left the catalog and broken data are dropped on reading, and if the browser blocks storage the shop works without a memory.
+
+A restored cart is simply there: no glow, no rolling digits, and no second postcode question. "Restart demo" in the footer clears everything and goes back to the first visit.
+
 ## Adding a product
 
 Adding from the catalog sends a small copy of the thumbnail along a short curve into the cart icon. The cart counter bumps when the copy lands. The curve ends on the cart icon, above the deal bar, so it does not replay or retarget the glow or the truck-to-check. Those still run on their own when the goods value crosses the minimum, including on the same add.

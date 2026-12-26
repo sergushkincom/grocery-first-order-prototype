@@ -36,7 +36,7 @@ function makeOrderNumber() {
 
 export function CheckoutForm() {
   const router = useRouter()
-  const { totals, postcode, deliveryStatus, placeOrder } = useShop()
+  const { ready: cartRead, totals, postcode, deliveryStatus, placeOrder } = useShop()
 
   const [address, setAddress] = useState<Address>({
     street: "",
@@ -52,6 +52,9 @@ export function CheckoutForm() {
   const [placing, setPlacing] = useState(false)
   const [locating, setLocating] = useState(false)
   const [usedDemoAddress, setUsedDemoAddress] = useState(false)
+
+  // Until the saved cart is read, "your cart is empty" could be wrong.
+  if (!cartRead) return <div aria-busy="true" className="min-h-[60vh]" />
 
   if (!placing && !totals.minReached) {
     return (

@@ -22,6 +22,7 @@ export function HomeCatalog() {
 
   return (
     <div className="flex flex-col gap-8">
+      <h1 className="sr-only">Lebensmittel online bestellen</h1>
       <div className="flex flex-col gap-4">
         <WelcomeBanner />
         <ShopTourButton />

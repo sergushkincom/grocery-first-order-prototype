@@ -39,7 +39,7 @@ function LanguageOptions() {
 export function LanguageSwitch() {
   return (
     <Popover>
-      <PopoverTrigger className={cn(triggerClass, "hidden sm:flex")} aria-label="Sprache: Deutsch">
+      <PopoverTrigger className={cn(triggerClass, "hidden sm:flex")} aria-label="Sprache: DE, Deutsch">
         <GermanFlag />
         <span className="hidden lg:inline">DE</span>
         <ChevronDown className="hidden size-3.5 text-muted-foreground lg:block" aria-hidden="true" />

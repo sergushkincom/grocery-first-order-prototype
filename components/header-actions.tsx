@@ -1,13 +1,14 @@
 "use client"
 
-import { Check, ChevronDown, EllipsisVertical, Sparkles, User } from "lucide-react"
+import { Check, ChevronDown, EllipsisVertical, User } from "lucide-react"
 import { toast } from "sonner"
 import { useShop } from "@/lib/shop-store"
 import { cn } from "@/lib/utils"
+import { FoodMark } from "@/components/food-mark"
 import { Popover, PopoverContent, PopoverDescription, PopoverTitle, PopoverTrigger } from "@/components/ui/popover"
 
 const triggerClass =
-  "flex h-11 shrink-0 items-center gap-1.5 rounded-lg px-2.5 text-sm font-semibold transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+  "flex h-11 shrink-0 items-center gap-1.5 rounded-sm px-2.5 text-sm font-semibold transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
 
 function GermanFlag() {
   return (
@@ -73,7 +74,7 @@ export function LoginButton() {
     <button
       type="button"
       onClick={() => toast("Anmeldung ist im Prototyp nicht verfügbar.")}
-      className="flex h-11 shrink-0 items-center gap-1.5 rounded-lg border border-input px-3 text-sm font-semibold transition-colors hover:bg-muted"
+      className="flex h-11 shrink-0 items-center gap-1.5 rounded-sm border border-input px-3 text-sm font-semibold transition-colors hover:bg-muted"
     >
       <User className="size-4" aria-hidden="true" />
       <span className="hidden sm:inline">Anmelden</span>
@@ -90,15 +91,15 @@ export function AiAssistant() {
   return (
     <Popover>
       <PopoverTrigger className={`${triggerClass} text-secondary-foreground hover:text-foreground`}>
-        <Sparkles className="size-4 text-primary" aria-hidden="true" />
+        <FoodMark src="/products/croissants.png" className="size-7" />
         <span className="hidden underline-offset-4 hover:underline xl:inline">KI-Assistent</span>
         <span className="sr-only xl:hidden">KI-Assistent</span>
       </PopoverTrigger>
       <PopoverContent side="bottom" align="end" className="w-80 p-4">
         <PopoverTitle className="flex items-center gap-2 text-base">
-          <Sparkles className="size-4 text-primary" aria-hidden="true" />
+          <FoodMark src="/products/croissants.png" className="size-7" />
           KI-Assistent
-          <span className="rounded bg-muted px-1.5 py-0.5 text-[0.65rem] font-medium uppercase text-muted-foreground">
+          <span className="rounded-sm bg-muted px-1.5 py-0.5 text-[0.65rem] font-medium uppercase text-muted-foreground">
             Demo
           </span>
         </PopoverTitle>
@@ -110,7 +111,7 @@ export function AiAssistant() {
             <button
               type="button"
               onClick={suggestAiFill}
-              className="rounded-full bg-secondary px-3 py-1.5 text-xs font-semibold text-secondary-foreground hover:bg-secondary/80"
+              className="rounded-sm bg-secondary px-3 py-1.5 text-xs font-semibold text-secondary-foreground hover:bg-secondary/80"
             >
               Auf Mindestbestellwert auffüllen
             </button>
@@ -120,7 +121,7 @@ export function AiAssistant() {
               key={prompt}
               type="button"
               onClick={() => toast(`„${prompt}“ – im Prototyp nur als Beispiel.`)}
-              className="rounded-full border border-input px-3 py-1.5 text-xs font-medium hover:bg-muted"
+              className="rounded-sm border border-input px-3 py-1.5 text-xs font-medium hover:bg-muted"
             >
               {prompt}
             </button>
@@ -133,7 +134,7 @@ export function AiAssistant() {
           id="ai-prompt"
           disabled
           placeholder="Frag mich etwas … (bald verfügbar)"
-          className="mt-3 h-10 w-full rounded-lg border border-input bg-muted/50 px-3 text-sm placeholder:text-muted-foreground disabled:cursor-not-allowed"
+          className="mt-3 h-10 w-full rounded-sm border border-input bg-muted/50 px-3 text-sm placeholder:text-muted-foreground disabled:cursor-not-allowed"
         />
       </PopoverContent>
     </Popover>

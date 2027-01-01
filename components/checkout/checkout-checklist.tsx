@@ -13,7 +13,7 @@ export type ChecklistStep = {
 
 export function CheckoutChecklist({ steps }: { steps: ChecklistStep[] }) {
   return (
-    <nav aria-label="Bestell-Checkliste" className="rounded-xl bg-card p-4 ring-1 ring-border">
+    <nav aria-label="Bestell-Checkliste" className="bg-paper p-4">
       <h2 className="mb-3 text-sm font-bold">Checkliste</h2>
       <ol className="flex flex-col gap-1">
         {steps.map((step, i) => {

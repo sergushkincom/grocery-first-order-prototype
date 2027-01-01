@@ -16,6 +16,7 @@ import {
 import { usePrefersReducedMotion } from "@/lib/reduced-motion"
 import { useShop } from "@/lib/shop-store"
 import { cn } from "@/lib/utils"
+import { FoodMark } from "@/components/food-mark"
 
 type Frame = { spot: Rect; place: TipPlacement }
 
@@ -397,15 +398,9 @@ export function ShopTourButton() {
       ref={launcherRef}
       type="button"
       onClick={start}
-      className="inline-flex h-11 items-center gap-2.5 self-start rounded-full border border-primary/25 bg-card py-1 pl-1.5 pr-4 text-sm font-bold shadow-[0_10px_28px_-16px_rgba(240,124,34,0.85)] transition-colors hover:border-primary hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      className="inline-flex h-11 items-center gap-2.5 self-start rounded-sm border border-dashed border-foreground/40 bg-paper py-1 pl-1.5 pr-4 text-sm font-bold transition-colors hover:border-foreground hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
     >
-      <span aria-hidden="true" className="grid size-8 place-items-center rounded-full bg-primary text-primary-foreground">
-        <span className="flex items-center gap-[3px]">
-          <span className="size-1 rounded-full bg-white/70" />
-          <span className="size-1.5 rounded-full bg-white" />
-          <span className="size-1 rounded-full bg-white/70" />
-        </span>
-      </span>
+      <FoodMark src="/products/tomaten.png" className="size-8" />
       Zeig mir den Shop
     </button>
   )

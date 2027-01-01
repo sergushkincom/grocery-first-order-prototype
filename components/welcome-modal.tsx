@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import { CircleCheck, Clock, Gift, MapPin, ShoppingBasket, Truck } from "lucide-react"
+import { FoodMark } from "@/components/food-mark"
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog"
 import { DELIVERABLE_POSTCODES, DELIVERY_CITY, MIN_ORDER, NEXT_SLOT, WELCOME_CREDIT } from "@/config"
 import { isValidPostcodeFormat } from "@/lib/pricing"
@@ -60,15 +61,15 @@ export function WelcomeModal() {
       }}
     >
       <DialogContent finalFocus={returnFocus} className="gap-0 overflow-hidden p-0 sm:max-w-md">
-        <div className="bg-primary px-6 pb-6 pt-7 text-primary-foreground">
-          <div className="flex items-center gap-2 text-sm font-semibold">
-            <Gift className="size-4" aria-hidden="true" />
+        <div className="bg-[#f3dc86] px-6 pb-6 pt-7 text-foreground">
+          <div className="flex items-center gap-2 font-condensed text-sm font-semibold uppercase tracking-[0.14em]">
+            <FoodMark src="/products/bananen.png" className="size-8" />
             Für deine erste Bestellung
           </div>
-          <DialogTitle className="mt-2 text-3xl font-extrabold leading-tight">
+          <DialogTitle className="mt-2 font-display text-3xl leading-tight">
             {euro(WELCOME_CREDIT)} Startguthaben
           </DialogTitle>
-          <DialogDescription className="mt-1 text-sm text-primary-foreground/90">
+          <DialogDescription className="mt-1 text-sm text-muted-foreground">
             Mindestbestellwert {euro(MIN_ORDER)}. Deine erste Lieferung ist gratis. Prüfe kurz, ob wir zu dir liefern.
           </DialogDescription>
         </div>

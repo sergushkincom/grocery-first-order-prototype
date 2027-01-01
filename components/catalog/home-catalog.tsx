@@ -21,21 +21,21 @@ export function HomeCatalog() {
     : (CATEGORIES.find((c) => c.id === category)?.label ?? "Beliebt bei Erstbestellern")
 
   return (
-    <div className="flex flex-col gap-8">
+    <div className="flex flex-col gap-10">
       <div className="flex flex-col gap-4">
         <WelcomeBanner />
         <ShopTourButton />
       </div>
       <section aria-labelledby="categories-title">
-        <h2 id="categories-title" className="mb-3 text-lg font-bold">
+        <h2 id="categories-title" className="mb-4 font-display text-3xl tracking-tight sm:text-4xl">
           Kategorien
         </h2>
         <CategoryTiles active={category} onSelect={setCategory} />
       </section>
 
       <section aria-labelledby="products-title">
-        <div className="mb-4 flex items-baseline justify-between gap-4">
-          <h2 id="products-title" className="text-lg font-bold">
+        <div className="mb-5 flex items-baseline justify-between gap-4">
+          <h2 id="products-title" className="font-display text-3xl tracking-tight sm:text-4xl">
             {heading}
           </h2>
           <span className="flex items-baseline gap-3 text-sm text-muted-foreground">
@@ -52,7 +52,7 @@ export function HomeCatalog() {
           </span>
         </div>
         {products.length > 0 ? (
-          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+          <ul className="grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 sm:gap-x-6 lg:grid-cols-4">
             {products.map((product) => (
               <li key={product.id} className="flex">
                 <ProductCard product={product} />
@@ -60,8 +60,8 @@ export function HomeCatalog() {
             ))}
           </ul>
         ) : (
-          <div className="rounded-xl bg-card p-8 text-center">
-            <p className="font-semibold">Keine Produkte gefunden.</p>
+          <div className="border border-dashed border-border bg-paper p-8 text-center">
+            <p className="font-display text-xl font-semibold">Keine Produkte gefunden.</p>
             <button
               type="button"
               onClick={() => {

@@ -1,7 +1,8 @@
 "use client"
 
 import Link from "next/link"
-import { ShoppingBasket, Sparkles } from "lucide-react"
+import { ShoppingBasket } from "lucide-react"
+import { FoodMark } from "@/components/food-mark"
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 import { useShop } from "@/lib/shop-store"
 import { CartLineList } from "@/components/cart/cart-line-list"
@@ -25,7 +26,7 @@ export function CartDrawer() {
 
         {aiFillAdded && (
           <p className="mx-4 mt-4 flex items-start gap-2 rounded-lg bg-secondary p-3 text-sm text-secondary-foreground" role="status">
-            <Sparkles className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+            <FoodMark src="/products/gurke.png" className="mt-0.5 size-6" />
             <span>
               <strong>Mit KI ergänzt:</strong> {aiFillAdded.join(", ")}. Passt etwas nicht? Einfach entfernen.
             </span>

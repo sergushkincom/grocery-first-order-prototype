@@ -23,8 +23,8 @@ export function OrderConfirmation() {
 
   if (!lastOrder) {
     return (
-      <div className="rounded-xl bg-card p-8 text-center ring-1 ring-border">
-        <h1 className="text-xl font-bold">Keine Bestellung gefunden</h1>
+      <div className="bg-paper p-8 text-center">
+        <h1 className="font-display text-2xl">Keine Bestellung gefunden</h1>
         <p className="mt-2 text-sm text-muted-foreground">Leg ein paar Produkte in den Warenkorb, um zu bestellen.</p>
         <Link href="/" className="mt-5 inline-flex h-11 items-center rounded-lg bg-primary px-5 font-bold text-primary-foreground hover:bg-primary/90">
           Zu den Produkten
@@ -48,7 +48,7 @@ function Confirmation({ order }: { order: PlacedOrder }) {
   ]
 
   return (
-    <div className={cn("overflow-hidden rounded-xl bg-card ring-1 ring-border", motion.playing && "confirm-play")}>
+    <div className={cn("overflow-hidden bg-paper", motion.playing && "confirm-play")}>
       <div className="flex flex-col items-center gap-2 bg-success px-6 py-8 text-center text-white">
         <DrawnCheck circleOffset={motion.circleOffset} checkPath={motion.checkPath} />
         <h1 className="text-2xl font-bold text-balance">Danke, {order.firstName}! Deine Bestellung ist eingegangen.</h1>

@@ -10,8 +10,8 @@ export function CartItemRow({ line, frozen = false }: { line: CartLine; frozen?:
 
   return (
     <li className="flex gap-3 py-3">
-      <div className="relative size-16 shrink-0 overflow-hidden rounded-lg bg-white ring-1 ring-border">
-        <Image src={product.image} alt="" fill sizes="64px" className="object-contain p-1" />
+      <div className="relative size-16 shrink-0 overflow-hidden">
+        <Image src={product.image} alt="" fill sizes="64px" className="food-cutout object-contain p-1" />
       </div>
       <div className="flex min-w-0 flex-1 flex-col gap-2">
         <div className="flex items-start justify-between gap-2">

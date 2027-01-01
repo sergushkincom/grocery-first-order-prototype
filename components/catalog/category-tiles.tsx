@@ -18,27 +18,21 @@ export function CategoryTiles({ active, onSelect }: CategoryTilesProps) {
 
   return (
     <div className="relative min-w-0 max-w-full">
-      <ul
-        ref={rowRef}
-        className="-mx-4 flex max-w-[calc(100%+2rem)] snap-x gap-3 overflow-x-auto scroll-px-4 px-4 pb-2 sm:mx-0 sm:scroll-px-0 sm:px-0"
-      >
+      <ul ref={rowRef} className="market-cats">
         {CATEGORIES.map((category) => {
           const selected = active === category.id
           return (
-            <li key={category.id} className="snap-start">
+            <li key={category.id} className="market-cat-slot">
               <button
                 type="button"
                 aria-pressed={selected}
                 onClick={() => onSelect(selected ? null : category.id)}
-                className={cn(
-                  "flex w-28 flex-col items-center gap-2 rounded-xl bg-card p-2.5 text-center text-xs font-semibold ring-1 transition-shadow hover:shadow-md lg:w-32 lg:text-sm",
-                  selected ? "ring-2 ring-primary" : "ring-border",
-                )}
+                className="market-cat focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
               >
-                <span className="relative aspect-square w-full overflow-hidden rounded-lg bg-muted">
-                  <Image src={category.image} alt="" fill sizes="128px" className="object-contain p-2" />
+                <span className="market-cat-photo">
+                  <Image src={category.image} alt="" fill sizes="220px" className="object-contain" />
                 </span>
-                <span className="line-clamp-2 min-h-[2lh] leading-tight">{category.label}</span>
+                <span className="market-cat-label">{category.label}</span>
               </button>
             </li>
           )
@@ -58,8 +52,8 @@ function ScrollButton({ side, onClick }: { side: "left" | "right"; onClick: () =
       onClick={onClick}
       aria-label={side === "left" ? "Kategorien zurück" : "Weitere Kategorien"}
       className={cn(
-        "absolute top-[calc(50%-1.25rem)] hidden size-10 place-items-center rounded-full bg-card shadow-md ring-1 ring-border transition-colors hover:bg-muted md:grid",
-        side === "left" ? "-left-4" : "-right-4",
+        "absolute top-1/2 hidden size-10 -translate-y-1/2 place-items-center rounded-sm bg-paper text-foreground shadow-[1px_2px_0_rgba(26,20,14,0.16)] transition-colors hover:bg-muted md:grid xl:hidden",
+        side === "left" ? "-left-3" : "-right-3",
       )}
     >
       <Icon className="size-5" aria-hidden="true" />

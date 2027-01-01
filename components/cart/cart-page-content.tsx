@@ -31,7 +31,7 @@ export function CartPageContent() {
           Weiter einkaufen
         </Link>
         <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
-          <h1 className="text-2xl font-bold">Warenkorb</h1>
+          <h1 className="font-display text-4xl tracking-tight">Warenkorb</h1>
           {hasRows && (
             <label className="flex cursor-pointer items-center gap-2 text-sm font-medium">
               Nach Kategorien
@@ -54,7 +54,7 @@ export function CartPageContent() {
                   as="section"
                   collapsing={lines.length === 0}
                   aria-labelledby={`cart-cat-${category.id}`}
-                  className="rounded-xl bg-card px-4 pt-4 ring-1 ring-border sm:px-6"
+                  className="bg-paper px-4 pt-4 sm:px-6"
                 >
                   <h2 id={`cart-cat-${category.id}`} className="text-sm font-bold">
                     {category.label}
@@ -65,7 +65,7 @@ export function CartPageContent() {
             ) : (
               <CollapsingSection
                 collapsing={totals.lines.length === 0}
-                className="rounded-xl bg-card px-4 ring-1 ring-border sm:px-6"
+                className="bg-paper px-4 sm:px-6"
               >
                 <CartLineList lines={totals.lines} leaving={leaving} collapseRows={totals.lines.length > 0} />
               </CollapsingSection>
@@ -74,7 +74,7 @@ export function CartPageContent() {
           </div>
         ) : (
           // Kept out of sight until the saved cart is read, because "empty" could be wrong.
-          <section aria-label="Artikel" className={cn("rounded-xl bg-card px-4 py-16 text-center ring-1 ring-border sm:px-6", !ready && "invisible")}>
+          <section aria-label="Artikel" className={cn("bg-paper px-4 py-16 text-center sm:px-6", !ready && "invisible")}>
             <p className="font-semibold">Dein Warenkorb ist noch leer.</p>
             <Link href="/" className="mt-2 inline-block text-sm font-semibold text-secondary-foreground underline underline-offset-4">
               Zu den Produkten

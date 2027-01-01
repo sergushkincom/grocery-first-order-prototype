@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState, useSyncExternalStore } from "react"
-import { Clock, MapPin, Sparkles } from "lucide-react"
+import { Clock, MapPin } from "lucide-react"
 import { Check, Truck } from "lucide"
 import { MorphIcon } from "morphicons/react"
 import { DELIVERY_CITY, MIN_ORDER, NEXT_SLOT, WELCOME_CREDIT } from "@/config"
@@ -9,6 +9,7 @@ import { formatEUR } from "@/lib/format"
 import { minimumLiveAnnouncement, playsReachedGlow, thresholdCrossing } from "@/lib/minimum-threshold"
 import { useShop } from "@/lib/shop-store"
 import { cn } from "@/lib/utils"
+import { FoodMark } from "@/components/food-mark"
 import { MinimumMeter } from "@/components/minimum-meter"
 
 const MORPH_SPRING = { stiffness: 120, damping: 22 }
@@ -52,7 +53,7 @@ function useReachedGlow(minReached: boolean) {
 
 export function DealBar() {
   return (
-    <div data-tour="deals" className="border-t bg-secondary/60">
+    <div data-tour="deals" className="border-t border-dashed border-border bg-paper">
       <div className="mx-auto flex max-w-[1440px] flex-col gap-2 px-4 py-2 text-sm md:flex-row md:items-center md:justify-between md:gap-6 lg:px-8">
         <DeliveryInfo />
         <MinimumProgress className="md:min-w-[30rem] md:max-w-2xl md:flex-1" />
@@ -167,7 +168,7 @@ export function MinimumProgress({
               dark ? "mt-0.5 text-primary hover:text-primary/80" : "text-secondary-foreground hover:text-foreground",
             )}
           >
-            <Sparkles className="size-3.5" aria-hidden="true" />
+            <FoodMark src="/products/gurke.png" className="size-5" />
             Mit KI auffüllen
           </button>
         )}

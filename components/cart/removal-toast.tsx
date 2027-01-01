@@ -34,7 +34,7 @@ export function showRemovalToast(line: CartLine, restore: () => void, focusUndo:
     () => (
       <div
         role="status"
-        className="flex w-[min(22rem,calc(100vw-2rem))] items-center justify-between gap-3 rounded-xl bg-summary px-4 py-3 text-sm text-summary-foreground shadow-lg"
+        className="flex w-[min(22rem,calc(100vw-2rem))] items-center justify-between gap-3 rounded-md border border-white/10 bg-summary px-4 py-3 text-sm text-summary-foreground"
       >
         <p className="min-w-0">{line.product.name} entfernt</p>
         <button

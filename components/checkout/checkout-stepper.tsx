@@ -60,7 +60,7 @@ export function CheckoutStepper({ steps }: { steps: StepperStep[] }) {
         <button
           type="button"
           onClick={() => scrollTo(current)}
-          className="w-full rounded-xl bg-card px-3 py-2 text-left ring-1 ring-border sm:hidden"
+          className="w-full px-0 py-2 text-left sm:hidden"
         >
           <span className="flex items-center justify-between gap-2 text-sm">
             <span className="truncate font-bold">{allDone ? "Alles erledigt" : current.label}</span>
@@ -76,7 +76,7 @@ export function CheckoutStepper({ steps }: { steps: StepperStep[] }) {
           </span>
         </button>
 
-        <ol className="hidden items-center gap-2 overflow-x-auto rounded-xl bg-card px-4 py-2.5 ring-1 ring-border sm:flex">
+        <ol className="hidden items-center gap-2 overflow-x-auto py-2.5 sm:flex">
           {steps.map((step, i) => {
             const done = step.status === "done"
             const isCurrent = !allDone && i === currentIndex

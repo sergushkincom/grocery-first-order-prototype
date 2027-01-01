@@ -23,7 +23,7 @@ export function StatusIcon({ status, index, className }: { status: SectionStatus
   return (
     <span
       className={cn(
-        "grid size-7 shrink-0 place-items-center rounded-full border-2 border-dashed border-muted-foreground/40 text-xs font-bold text-muted-foreground",
+        "grid size-7 shrink-0 place-items-center rounded-full border border-border text-xs font-medium text-muted-foreground",
         className,
       )}
     >

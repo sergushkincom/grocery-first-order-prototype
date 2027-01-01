@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils"
 
 const GLOW_COLOR = {
   light: "rgba(46, 125, 62, 0.55)",
-  dark: "rgba(143, 209, 158, 0.95)",
+  dark: "rgba(157, 204, 173, 0.9)",
 } as const
 
 type MinimumMeterProps = {
@@ -39,7 +39,7 @@ export function MinimumMeter({ progress, reached, glowing, tone, decorative = fa
         <div
           className={cn(
             "h-full rounded-full transition-[width,background-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
-            reached ? (dark ? "bg-[#8fd19e]" : "bg-success") : "bg-primary",
+            reached ? (dark ? "bg-[#9dccad]" : "bg-success") : "bg-primary",
             glowing && "threshold-fill-glow",
           )}
           style={{ width: `${clamped * 100}%` }}

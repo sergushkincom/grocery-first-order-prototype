@@ -20,7 +20,7 @@ export function CategoryTiles({ active, onSelect }: CategoryTilesProps) {
     <div className="relative min-w-0 max-w-full">
       <ul
         ref={rowRef}
-        className="-mx-4 flex max-w-[calc(100%+2rem)] snap-x gap-3 overflow-x-auto scroll-px-4 px-4 pb-2 sm:mx-0 sm:scroll-px-0 sm:px-0"
+        className="-mx-4 flex max-w-[calc(100%+2rem)] snap-x gap-6 overflow-x-auto scroll-px-4 px-4 pb-1 sm:mx-0 sm:scroll-px-0 sm:px-0 md:px-12"
       >
         {CATEGORIES.map((category) => {
           const selected = active === category.id
@@ -31,12 +31,14 @@ export function CategoryTiles({ active, onSelect }: CategoryTilesProps) {
                 aria-pressed={selected}
                 onClick={() => onSelect(selected ? null : category.id)}
                 className={cn(
-                  "flex w-28 flex-col items-center gap-2 rounded-xl bg-card p-2.5 text-center text-xs font-semibold ring-1 transition-shadow hover:shadow-md lg:w-32 lg:text-sm",
-                  selected ? "ring-2 ring-primary" : "ring-border",
+                  "category-tile flex w-24 flex-col items-center gap-2 border-b-2 pb-2 text-center text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground lg:w-28",
+                  selected
+                    ? "font-medium text-foreground"
+                    : "border-transparent text-muted-foreground hover:text-foreground",
                 )}
               >
-                <span className="relative aspect-square w-full overflow-hidden rounded-lg bg-muted">
-                  <Image src={category.image} alt="" fill sizes="128px" className="object-contain p-2" />
+                <span className="category-photo relative aspect-square w-full">
+                  <Image src={category.image} alt="" fill sizes="112px" className="object-contain" />
                 </span>
                 <span className="line-clamp-2 min-h-[2lh] leading-tight">{category.label}</span>
               </button>
@@ -58,11 +60,11 @@ function ScrollButton({ side, onClick }: { side: "left" | "right"; onClick: () =
       onClick={onClick}
       aria-label={side === "left" ? "Kategorien zurück" : "Weitere Kategorien"}
       className={cn(
-        "absolute top-[calc(50%-1.25rem)] hidden size-10 place-items-center rounded-full bg-card shadow-md ring-1 ring-border transition-colors hover:bg-muted md:grid",
-        side === "left" ? "-left-4" : "-right-4",
+        "absolute top-[calc(50%-1.25rem)] hidden size-9 place-items-center rounded-md border border-border bg-background text-foreground transition-colors hover:bg-muted md:grid",
+        side === "left" ? "left-0" : "right-0",
       )}
     >
-      <Icon className="size-5" aria-hidden="true" />
+      <Icon className="size-4" aria-hidden="true" />
     </button>
   )
 }

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
-import { Leaf, Search, ShoppingCart } from "lucide-react"
+import { Search, ShoppingCart } from "lucide-react"
 import { SHOP_NAME } from "@/config"
 import { formatEUR } from "@/lib/format"
 import { TweenedEuro } from "@/components/tweened-euro"
@@ -29,14 +29,11 @@ export function SiteHeader() {
   }, [])
 
   return (
-    <header ref={headerRef} className="sticky top-0 z-40 bg-card shadow-sm">
+    <header ref={headerRef} className="sticky top-0 z-40 border-b border-border bg-background">
       <div className="mx-auto flex h-16 max-w-[1440px] items-center gap-2 px-4 sm:gap-4 lg:gap-8 lg:px-8">
-        <Link href="/" className="flex shrink-0 items-center gap-2 rounded-md font-bold tracking-tight">
-          <span className="grid size-9 place-items-center rounded-lg bg-primary text-primary-foreground">
-            <Leaf className="size-5" aria-hidden="true" />
-          </span>
-          <span className="hidden text-lg leading-none sm:inline" aria-hidden="true">
-            Grocery<span className="text-primary">Prototype</span>
+        <Link href="/" className="flex shrink-0 items-center rounded-md">
+          <span className="text-sm font-medium tracking-tight sm:text-[0.95rem]" aria-hidden="true">
+            Grocery Prototype
           </span>
           <span className="sr-only">{SHOP_NAME} – Startseite</span>
         </Link>
@@ -88,7 +85,7 @@ function SearchField({ className }: { className?: string }) {
           if (pathname !== "/") router.push("/")
         }}
         placeholder="Suche nach Bananen, Milch, Brot …"
-        className="h-11 w-full rounded-lg border border-input bg-background pl-9 pr-3 text-sm outline-none placeholder:text-muted-foreground focus:border-primary focus:ring-3 focus:ring-primary/20"
+        className="h-10 w-full rounded-md border border-input bg-background pl-9 pr-3 text-sm outline-none placeholder:text-muted-foreground focus:border-foreground focus:ring-2 focus:ring-foreground/10"
       />
     </form>
   )
@@ -107,7 +104,7 @@ function CartButton({ className }: { className?: string }) {
       onClick={() => setCartOpen(true)}
       aria-label={`Warenkorb öffnen, ${totals.itemCount} Artikel, ${formatEUR(totals.goodsWithPfandCents)}`}
       className={cn(
-        "flex h-11 shrink-0 items-center gap-2 rounded-lg bg-primary px-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 sm:px-4 sm:text-base",
+        "flex h-10 shrink-0 items-center gap-2 rounded-md bg-foreground px-2.5 text-sm font-medium text-background transition-colors hover:bg-foreground/90 sm:px-3.5",
         className,
       )}
     >
@@ -117,7 +114,7 @@ function CartButton({ className }: { className?: string }) {
           <span
             key={bumps}
             className={cn(
-              "absolute -right-2 -top-2 grid min-w-4 place-items-center rounded-full bg-summary px-1 text-[0.65rem] leading-4 text-summary-foreground",
+              "absolute -right-2 -top-2 grid min-w-4 place-items-center rounded-full bg-primary px-1 text-[0.65rem] leading-4 text-primary-foreground",
               bumps > 0 && "cart-count-bump",
             )}
           >

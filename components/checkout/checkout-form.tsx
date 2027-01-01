@@ -58,8 +58,8 @@ export function CheckoutForm() {
 
   if (!placing && !totals.minReached) {
     return (
-      <div className="mx-auto max-w-lg rounded-xl bg-card p-8 text-center ring-1 ring-border">
-        <h1 className="text-xl font-bold">Noch nicht bereit für die Kasse</h1>
+      <div className="mx-auto max-w-lg py-12 text-center">
+        <h1 className="text-2xl font-semibold tracking-tight">Noch nicht bereit für die Kasse</h1>
         <p className="mt-2 text-sm text-muted-foreground">
           {totals.itemCount === 0
             ? "Dein Warenkorb ist leer."
@@ -194,7 +194,7 @@ export function CheckoutForm() {
           <ArrowLeft className="size-4" aria-hidden="true" />
           Zurück zum Warenkorb
         </Link>
-        <h1 className="mt-2 text-2xl font-bold">Kasse</h1>
+        <h1 className="mt-2 text-3xl font-semibold tracking-tight">Kasse</h1>
         <p className="mt-1 text-sm text-muted-foreground">Vier Schritte auf einer Seite – alles, was fehlt, siehst du sofort.</p>
       </div>
 

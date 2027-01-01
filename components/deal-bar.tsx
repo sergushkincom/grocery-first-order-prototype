@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState, useSyncExternalStore } from "react"
-import { Clock, MapPin, Sparkles } from "lucide-react"
+import { Clock, MapPin } from "lucide-react"
 import { Check, Truck } from "lucide"
 import { MorphIcon } from "morphicons/react"
 import { DELIVERY_CITY, MIN_ORDER, NEXT_SLOT, WELCOME_CREDIT } from "@/config"
@@ -52,7 +52,7 @@ function useReachedGlow(minReached: boolean) {
 
 export function DealBar() {
   return (
-    <div data-tour="deals" className="border-t bg-secondary/60">
+    <div data-tour="deals" className="border-t border-border bg-background">
       <div className="mx-auto flex max-w-[1440px] flex-col gap-2 px-4 py-2 text-sm md:flex-row md:items-center md:justify-between md:gap-6 lg:px-8">
         <DeliveryInfo />
         <MinimumProgress className="md:min-w-[30rem] md:max-w-2xl md:flex-1" />
@@ -130,7 +130,7 @@ export function MinimumProgress({
           className={cn(
             "flex min-w-0 gap-1.5",
             dark ? "items-start" : "items-center",
-            totals.minReached && (dark ? "text-[#8fd19e]" : "text-success"),
+            totals.minReached && (dark ? "text-[#9dccad]" : "text-success"),
           )}
         >
           <MorphIcon
@@ -142,7 +142,7 @@ export function MinimumProgress({
             reducedMotion="user"
             className={cn(
               "shrink-0 transition-colors duration-500 ease-out motion-reduce:transition-none",
-              totals.minReached ? (dark ? "text-[#8fd19e]" : "text-success") : "text-primary",
+              totals.minReached ? (dark ? "text-[#9dccad]" : "text-success") : "text-primary",
               dark && "mt-0.5",
             )}
           />
@@ -167,7 +167,6 @@ export function MinimumProgress({
               dark ? "mt-0.5 text-primary hover:text-primary/80" : "text-secondary-foreground hover:text-foreground",
             )}
           >
-            <Sparkles className="size-3.5" aria-hidden="true" />
             Mit KI auffüllen
           </button>
         )}

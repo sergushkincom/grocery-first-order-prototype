@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { ShoppingBasket, Sparkles } from "lucide-react"
+import { ShoppingBasket } from "lucide-react"
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 import { useShop } from "@/lib/shop-store"
 import { CartLineList } from "@/components/cart/cart-line-list"
@@ -24,8 +24,7 @@ export function CartDrawer() {
         </SheetHeader>
 
         {aiFillAdded && (
-          <p className="mx-4 mt-4 flex items-start gap-2 rounded-lg bg-secondary p-3 text-sm text-secondary-foreground" role="status">
-            <Sparkles className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+          <p className="mx-4 mt-4 border-y border-border py-3 text-sm text-foreground" role="status">
             <span>
               <strong>Mit KI ergänzt:</strong> {aiFillAdded.join(", ")}. Passt etwas nicht? Einfach entfernen.
             </span>
@@ -49,7 +48,7 @@ export function CartDrawer() {
 
         {hasItems && (
           <div className="border-t bg-card p-4">
-            <div className="flex flex-col gap-3 rounded-xl bg-summary p-4 text-sm text-summary-foreground">
+            <div className="flex flex-col gap-3 rounded-md bg-summary p-4 text-sm text-summary-foreground">
               <MinimumProgress tone="dark" live={false} />
               <div className="flex items-center justify-between">
                 <span className="text-white/80">Warenwert</span>
@@ -60,7 +59,7 @@ export function CartDrawer() {
               <Link
                 href="/warenkorb"
                 onClick={() => setCartOpen(false)}
-                className="grid h-12 place-items-center rounded-lg bg-primary px-5 text-base font-bold text-primary-foreground transition-colors hover:bg-primary/90"
+                className="grid h-12 place-items-center rounded-md bg-primary px-5 text-base font-medium text-primary-foreground transition-colors hover:bg-primary/90"
               >
                 {"Weiter zum Warenkorb ›"}
               </Link>

@@ -55,7 +55,7 @@ export function QuantityStepper({
         onClick={() => increment(productId)}
         aria-label={`${productName} in den Warenkorb legen`}
         className={cn(
-          "grid size-10 shrink-0 place-items-center rounded-lg bg-primary text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+          "grid size-10 shrink-0 place-items-center rounded-md bg-foreground text-background transition-colors hover:bg-foreground/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground",
           className,
         )}
       >
@@ -84,8 +84,8 @@ export function QuantityStepper({
       role="group"
       aria-label={`Menge ${productName}`}
       className={cn(
-        "flex h-10 shrink-0 items-center rounded-lg",
-        solid ? "bg-primary text-primary-foreground" : "border border-input bg-card",
+        "flex h-10 shrink-0 items-center rounded-md",
+        solid ? "bg-foreground text-background" : "border border-input bg-card",
         className,
       )}
     >
@@ -95,7 +95,7 @@ export function QuantityStepper({
         aria-disabled={frozen}
         aria-label={qty === 1 ? `${productName} entfernen` : `${productName}: eins weniger`}
         className={cn(
-          "grid h-full w-9 place-items-center rounded-l-lg",
+          "grid h-full w-9 place-items-center rounded-l-md",
           focusRing,
           solid ? "hover:bg-black/10" : "hover:bg-muted",
         )}
@@ -116,7 +116,7 @@ export function QuantityStepper({
         disabled={qty >= MAX_QTY_PER_ITEM || frozen}
         aria-label={`${productName}: eins mehr`}
         className={cn(
-          "grid h-full w-9 place-items-center rounded-r-lg disabled:opacity-40",
+          "grid h-full w-9 place-items-center rounded-r-md disabled:opacity-40",
           focusRing,
           solid ? "hover:bg-black/10" : "hover:bg-muted",
         )}

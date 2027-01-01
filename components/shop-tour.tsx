@@ -306,7 +306,7 @@ function ShopTourOverlay({
         data-instant={snap ? "" : undefined}
         onKeyDown={onTipKeyDown}
         className={cn(
-          "absolute w-[min(20rem,calc(100vw-1.5rem))] rounded-xl bg-card p-4 text-foreground shadow-[0_18px_44px_-22px_rgba(31,29,27,0.55),0_10px_28px_-18px_rgba(240,124,34,0.55)] ring-1 ring-foreground/10 outline-none focus-visible:ring-3 focus-visible:ring-primary/35",
+          "absolute w-[min(20rem,calc(100vw-1.5rem))] rounded-md border border-border bg-card p-4 text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
           frame && !snap && GLIDE,
         )}
         style={
@@ -318,7 +318,7 @@ function ShopTourOverlay({
         {frame && (
           <span
             aria-hidden="true"
-            className="absolute size-3 rotate-45 bg-card ring-1 ring-foreground/10"
+            className="absolute size-3 rotate-45 border border-border bg-card"
             style={
               frame.place.side === "left"
                 ? { top: frame.place.arrow, right: -6 }
@@ -397,15 +397,8 @@ export function ShopTourButton() {
       ref={launcherRef}
       type="button"
       onClick={start}
-      className="inline-flex h-11 items-center gap-2.5 self-start rounded-full border border-primary/25 bg-card py-1 pl-1.5 pr-4 text-sm font-bold shadow-[0_10px_28px_-16px_rgba(240,124,34,0.85)] transition-colors hover:border-primary hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      className="inline-flex h-10 items-center self-start rounded-md border border-border bg-background px-3 text-sm font-medium transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
     >
-      <span aria-hidden="true" className="grid size-8 place-items-center rounded-full bg-primary text-primary-foreground">
-        <span className="flex items-center gap-[3px]">
-          <span className="size-1 rounded-full bg-white/70" />
-          <span className="size-1.5 rounded-full bg-white" />
-          <span className="size-1 rounded-full bg-white/70" />
-        </span>
-      </span>
       Zeig mir den Shop
     </button>
   )

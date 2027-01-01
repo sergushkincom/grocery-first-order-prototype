@@ -1,7 +1,6 @@
 "use client"
 
 import Link from "next/link"
-import { Sparkles } from "lucide-react"
 import { MIN_ORDER_CENTS } from "@/lib/pricing"
 import { formatEUR } from "@/lib/format"
 import { useShop } from "@/lib/shop-store"
@@ -66,7 +65,6 @@ export function CartCheckoutAction({ compact = false }: { compact?: boolean }) {
                 onClick={suggestAiFill}
                 className="mt-1 inline-flex items-center gap-1 font-semibold text-primary underline underline-offset-4"
               >
-                <Sparkles className="size-3.5" aria-hidden="true" />
                 Mit KI auffüllen
               </button>
             </>

@@ -20,14 +20,13 @@ const LINKS = [
 ]
 
 /**
- * Who made this and where the code is. One thin bar pinned to the bottom of the screen, so it's
- * visible without scrolling. Below lg, cart and checkout pin the summary bar to the bottom; there
- * the footer goes back to normal flow at the end of the page, with extra padding so it scrolls
- * above the bar instead of hiding underneath.
+ * Who made this and where the code is. Sits at the end of the page so it does not cover the catalog.
+ * Below lg, cart and checkout pin the summary bar to the bottom; extra padding keeps the footer
+ * above that bar.
  */
 export function SiteFooter() {
   return (
-    <footer className="sticky bottom-0 z-20 mt-12 border-t bg-muted max-lg:[body:has([data-mobile-summary-bar])_&]:static max-lg:[body:has([data-mobile-summary-bar])_&]:pb-24">
+    <footer className="mt-16 border-t border-border bg-background max-lg:[body:has([data-mobile-summary-bar])_&]:pb-24">
       <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-x-4 gap-y-1.5 px-4 py-2.5 text-xs text-muted-foreground lg:px-8">
         <p>Design prototype · Clickable prototype with sample data. No real orders or payments.</p>
         <nav aria-label="About this project" className="flex flex-wrap items-center gap-x-4 gap-y-1.5 max-sm:w-full max-sm:justify-between">

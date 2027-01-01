@@ -13,7 +13,7 @@ function Switch({ className, ...props }: SwitchPrimitive.Root.Props) {
       )}
       {...props}
     >
-      <SwitchPrimitive.Thumb className="size-5 rounded-full bg-white shadow-sm transition-transform data-checked:translate-x-4" />
+      <SwitchPrimitive.Thumb className="size-5 rounded-full border border-border bg-white transition-transform data-checked:translate-x-4" />
     </SwitchPrimitive.Root>
   )
 }

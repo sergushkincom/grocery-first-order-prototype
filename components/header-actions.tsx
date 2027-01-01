@@ -4,11 +4,10 @@ import { Check, ChevronDown, EllipsisVertical, User } from "lucide-react"
 import { toast } from "sonner"
 import { useShop } from "@/lib/shop-store"
 import { cn } from "@/lib/utils"
-import { FoodMark } from "@/components/food-mark"
 import { Popover, PopoverContent, PopoverDescription, PopoverTitle, PopoverTrigger } from "@/components/ui/popover"
 
 const triggerClass =
-  "flex h-11 shrink-0 items-center gap-1.5 rounded-sm px-2.5 text-sm font-semibold transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+  "flex h-10 shrink-0 items-center gap-1.5 rounded-md px-2.5 text-sm font-medium transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
 
 function GermanFlag() {
   return (
@@ -60,7 +59,7 @@ export function MobileMenu() {
         <EllipsisVertical className="size-5" aria-hidden="true" />
       </PopoverTrigger>
       <PopoverContent side="bottom" align="end" className="w-52 p-1">
-        <PopoverTitle className="px-2 pb-1 pt-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+        <PopoverTitle className="px-2 pb-1 pt-1.5 text-xs font-medium text-muted-foreground">
           Sprache
         </PopoverTitle>
         <LanguageOptions />
@@ -74,7 +73,7 @@ export function LoginButton() {
     <button
       type="button"
       onClick={() => toast("Anmeldung ist im Prototyp nicht verfügbar.")}
-      className="flex h-11 shrink-0 items-center gap-1.5 rounded-sm border border-input px-3 text-sm font-semibold transition-colors hover:bg-muted"
+      className="flex h-10 shrink-0 items-center gap-1.5 rounded-md border border-input px-3 text-sm font-medium transition-colors hover:bg-muted"
     >
       <User className="size-4" aria-hidden="true" />
       <span className="hidden sm:inline">Anmelden</span>
@@ -90,18 +89,15 @@ export function AiAssistant() {
 
   return (
     <Popover>
-      <PopoverTrigger className={`${triggerClass} text-secondary-foreground hover:text-foreground`}>
-        <FoodMark src="/products/croissants.png" className="size-7" />
-        <span className="hidden underline-offset-4 hover:underline xl:inline">KI-Assistent</span>
-        <span className="sr-only xl:hidden">KI-Assistent</span>
+      <PopoverTrigger className={`${triggerClass} text-muted-foreground hover:text-foreground`}>
+        <span className="hidden sm:inline">KI-Assistent</span>
+        <span className="sm:hidden" aria-hidden="true">KI</span>
+        <span className="sr-only sm:hidden">KI-Assistent</span>
       </PopoverTrigger>
       <PopoverContent side="bottom" align="end" className="w-80 p-4">
-        <PopoverTitle className="flex items-center gap-2 text-base">
-          <FoodMark src="/products/croissants.png" className="size-7" />
+        <PopoverTitle className="flex items-center gap-2 text-base font-medium">
           KI-Assistent
-          <span className="rounded-sm bg-muted px-1.5 py-0.5 text-[0.65rem] font-medium uppercase text-muted-foreground">
-            Demo
-          </span>
+          <span className="text-xs font-normal text-muted-foreground">Demo</span>
         </PopoverTitle>
         <PopoverDescription className="mt-1">
           Sag mir, was du vorhast – ich stelle dir passende Produkte zusammen.
@@ -111,7 +107,7 @@ export function AiAssistant() {
             <button
               type="button"
               onClick={suggestAiFill}
-              className="rounded-sm bg-secondary px-3 py-1.5 text-xs font-semibold text-secondary-foreground hover:bg-secondary/80"
+              className="rounded-md bg-secondary px-3 py-1.5 text-xs font-medium text-secondary-foreground hover:bg-muted"
             >
               Auf Mindestbestellwert auffüllen
             </button>
@@ -121,7 +117,7 @@ export function AiAssistant() {
               key={prompt}
               type="button"
               onClick={() => toast(`„${prompt}“ – im Prototyp nur als Beispiel.`)}
-              className="rounded-sm border border-input px-3 py-1.5 text-xs font-medium hover:bg-muted"
+              className="rounded-md border border-input px-3 py-1.5 text-xs font-medium hover:bg-muted"
             >
               {prompt}
             </button>
@@ -134,7 +130,7 @@ export function AiAssistant() {
           id="ai-prompt"
           disabled
           placeholder="Frag mich etwas … (bald verfügbar)"
-          className="mt-3 h-10 w-full rounded-sm border border-input bg-muted/50 px-3 text-sm placeholder:text-muted-foreground disabled:cursor-not-allowed"
+          className="mt-3 h-10 w-full rounded-md border border-input bg-muted/50 px-3 text-sm placeholder:text-muted-foreground disabled:cursor-not-allowed"
         />
       </PopoverContent>
     </Popover>

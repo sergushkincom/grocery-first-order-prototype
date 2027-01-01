@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { FoodMark } from "@/components/food-mark"
 import { useShopTour } from "@/components/shop-tour"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
@@ -73,8 +72,7 @@ function AiFillForm({ picks }: { picks: string[] }) {
   return (
     <>
       <DialogHeader>
-        <DialogTitle className="flex items-center gap-2 text-base font-bold">
-          <FoodMark src="/products/gurke.png" className="size-7" />
+        <DialogTitle className="text-base font-medium">
           Vorschläge zum Auffüllen
         </DialogTitle>
         <DialogDescription>

@@ -11,7 +11,6 @@ import { useShop } from "@/lib/shop-store"
 import { cn } from "@/lib/utils"
 import { onCartFlightLanded } from "@/components/cart-flight"
 import { DealBar } from "@/components/deal-bar"
-import { FoodMark } from "@/components/food-mark"
 import { AiAssistant, LanguageSwitch, LoginButton, MobileMenu } from "@/components/header-actions"
 import { MainNav } from "@/components/main-nav"
 
@@ -30,11 +29,10 @@ export function SiteHeader() {
   }, [])
 
   return (
-    <header ref={headerRef} className="sticky top-0 z-40 border-b border-border/80 bg-background/95 backdrop-blur-sm">
-      <div className="mx-auto flex h-[4.25rem] max-w-[1440px] items-center gap-2 px-4 sm:gap-4 lg:gap-8 lg:px-8">
-        <Link href="/" className="flex shrink-0 items-center gap-2.5 rounded-sm">
-          <FoodMark src="/products/aepfel.png" className="size-10" />
-          <span className="hidden font-display text-[1.35rem] leading-none tracking-tight sm:inline" aria-hidden="true">
+    <header ref={headerRef} className="sticky top-0 z-40 border-b border-border bg-background">
+      <div className="mx-auto flex h-16 max-w-[1440px] items-center gap-2 px-4 sm:gap-4 lg:gap-8 lg:px-8">
+        <Link href="/" className="flex shrink-0 items-center rounded-md">
+          <span className="text-sm font-medium tracking-tight sm:text-[0.95rem]" aria-hidden="true">
             Grocery Prototype
           </span>
           <span className="sr-only">{SHOP_NAME} – Startseite</span>
@@ -87,7 +85,7 @@ function SearchField({ className }: { className?: string }) {
           if (pathname !== "/") router.push("/")
         }}
         placeholder="Suche nach Bananen, Milch, Brot …"
-        className="h-11 w-full rounded-sm border border-input bg-paper pl-9 pr-3 text-sm outline-none placeholder:text-muted-foreground focus:border-foreground focus:ring-2 focus:ring-foreground/15"
+        className="h-10 w-full rounded-md border border-input bg-background pl-9 pr-3 text-sm outline-none placeholder:text-muted-foreground focus:border-foreground focus:ring-2 focus:ring-foreground/10"
       />
     </form>
   )
@@ -106,7 +104,7 @@ function CartButton({ className }: { className?: string }) {
       onClick={() => setCartOpen(true)}
       aria-label={`Warenkorb öffnen, ${totals.itemCount} Artikel, ${formatEUR(totals.goodsWithPfandCents)}`}
       className={cn(
-        "flex h-11 shrink-0 items-center gap-2 rounded-sm bg-foreground px-2.5 text-sm font-semibold text-background transition-colors hover:bg-foreground/90 sm:px-4 sm:text-base",
+        "flex h-10 shrink-0 items-center gap-2 rounded-md bg-foreground px-2.5 text-sm font-medium text-background transition-colors hover:bg-foreground/90 sm:px-3.5",
         className,
       )}
     >

@@ -18,21 +18,29 @@ export function CategoryTiles({ active, onSelect }: CategoryTilesProps) {
 
   return (
     <div className="relative min-w-0 max-w-full">
-      <ul ref={rowRef} className="market-cats">
+      <ul
+        ref={rowRef}
+        className="-mx-4 flex max-w-[calc(100%+2rem)] snap-x gap-6 overflow-x-auto scroll-px-4 px-4 pb-1 sm:mx-0 sm:scroll-px-0 sm:px-0 md:px-12"
+      >
         {CATEGORIES.map((category) => {
           const selected = active === category.id
           return (
-            <li key={category.id} className="market-cat-slot">
+            <li key={category.id} className="snap-start">
               <button
                 type="button"
                 aria-pressed={selected}
                 onClick={() => onSelect(selected ? null : category.id)}
-                className="market-cat focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+                className={cn(
+                  "category-tile flex w-24 flex-col items-center gap-2 border-b-2 pb-2 text-center text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground lg:w-28",
+                  selected
+                    ? "font-medium text-foreground"
+                    : "border-transparent text-muted-foreground hover:text-foreground",
+                )}
               >
-                <span className="market-cat-photo">
-                  <Image src={category.image} alt="" fill sizes="220px" className="object-contain" />
+                <span className="category-photo relative aspect-square w-full">
+                  <Image src={category.image} alt="" fill sizes="112px" className="object-contain" />
                 </span>
-                <span className="market-cat-label">{category.label}</span>
+                <span className="line-clamp-2 min-h-[2lh] leading-tight">{category.label}</span>
               </button>
             </li>
           )
@@ -52,11 +60,11 @@ function ScrollButton({ side, onClick }: { side: "left" | "right"; onClick: () =
       onClick={onClick}
       aria-label={side === "left" ? "Kategorien zurück" : "Weitere Kategorien"}
       className={cn(
-        "absolute top-1/2 hidden size-10 -translate-y-1/2 place-items-center rounded-sm bg-paper text-foreground shadow-[1px_2px_0_rgba(26,20,14,0.16)] transition-colors hover:bg-muted md:grid xl:hidden",
-        side === "left" ? "-left-3" : "-right-3",
+        "absolute top-[calc(50%-1.25rem)] hidden size-9 place-items-center rounded-md border border-border bg-background text-foreground transition-colors hover:bg-muted md:grid",
+        side === "left" ? "left-0" : "right-0",
       )}
     >
-      <Icon className="size-5" aria-hidden="true" />
+      <Icon className="size-4" aria-hidden="true" />
     </button>
   )
 }

@@ -10,9 +10,9 @@ export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
 const ORANGE = '#C2410C'
-const PAPER = '#EFE4CC'
-const INK = '#1A140E'
-const MUTED = '#5C5348'
+const PAPER = '#FFFFFF'
+const INK = '#111111'
+const MUTED = '#525252'
 
 const steps = ['Postcode', 'The deal', 'Shopping', 'Cart', 'Checkout']
 

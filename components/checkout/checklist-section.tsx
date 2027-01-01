@@ -19,7 +19,7 @@ export function ChecklistSection({ id, title, icon: Icon, status, summary, error
     <section
       id={`section-${id}`}
       aria-labelledby={`section-${id}-title`}
-      className="scroll-mt-[calc(var(--header-h,10rem)+5.5rem)] bg-paper p-4 sm:p-6"
+      className="scroll-mt-[calc(var(--header-h,10rem)+5.5rem)] border-t border-border py-6"
     >
       <div className="mb-4 flex items-start gap-3">
         <span className="grid size-9 shrink-0 place-items-center rounded-full bg-muted text-foreground">

@@ -27,7 +27,7 @@ export function CartSummary({
   return (
     <section
       aria-labelledby={headingId}
-      className={cn("rounded-xl bg-summary p-4 text-summary-foreground", className)}
+      className={cn("rounded-md bg-summary p-4 text-summary-foreground", className)}
     >
       <h2 id={headingId} className="text-base font-bold">
         Zusammenfassung
@@ -37,7 +37,7 @@ export function CartSummary({
         {totals.pfandCents > 0 && <Row label="Pfand" cents={totals.pfandCents} />}
         <Row label="Lieferung" hint="erste Lieferung" info={<DeliveryFeesDialog />} value={formatEUR(totals.deliveryCents)} />
         {totals.minReached ? (
-          <Row label="Guthaben" cents={totals.creditCents} prefix="−" valueClassName="text-[#8fd19e]" />
+          <Row label="Guthaben" cents={totals.creditCents} prefix="−" valueClassName="text-[#9dccad]" />
         ) : (
           <Row label="Guthaben" hint={`ab ${formatEUR(MIN_ORDER_CENTS)}`} value="−" valueClassName="text-white/50" />
         )}

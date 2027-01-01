@@ -2,7 +2,6 @@
 
 import { useState } from "react"
 import { CircleCheck, Clock, Gift, MapPin, ShoppingBasket, Truck } from "lucide-react"
-import { FoodMark } from "@/components/food-mark"
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog"
 import { DELIVERABLE_POSTCODES, DELIVERY_CITY, MIN_ORDER, NEXT_SLOT, WELCOME_CREDIT } from "@/config"
 import { isValidPostcodeFormat } from "@/lib/pricing"
@@ -61,12 +60,9 @@ export function WelcomeModal() {
       }}
     >
       <DialogContent finalFocus={returnFocus} className="gap-0 overflow-hidden p-0 sm:max-w-md">
-        <div className="bg-[#f3dc86] px-6 pb-6 pt-7 text-foreground">
-          <div className="flex items-center gap-2 font-condensed text-sm font-semibold uppercase tracking-[0.14em]">
-            <FoodMark src="/products/bananen.png" className="size-8" />
-            Für deine erste Bestellung
-          </div>
-          <DialogTitle className="mt-2 font-display text-3xl leading-tight">
+        <div className="border-b border-border px-6 pb-6 pt-7 text-foreground">
+          <p className="text-sm text-muted-foreground">Für deine erste Bestellung</p>
+          <DialogTitle className="mt-1 text-2xl font-semibold tracking-tight">
             {euro(WELCOME_CREDIT)} Startguthaben
           </DialogTitle>
           <DialogDescription className="mt-1 text-sm text-muted-foreground">
@@ -98,7 +94,7 @@ export function WelcomeModal() {
                   placeholder="z. B. 80331"
                   aria-invalid={error ? true : undefined}
                   aria-describedby={error ? "welcome-postcode-error" : undefined}
-                  className="h-12 w-full rounded-lg border border-input bg-card pl-9 pr-3 text-base outline-none focus:border-primary focus:ring-3 focus:ring-primary/20 aria-invalid:border-destructive aria-invalid:ring-destructive/20"
+                  className="h-12 w-full rounded-md border border-input bg-background pl-9 pr-3 text-base outline-none focus:border-foreground focus:ring-2 focus:ring-foreground/10 aria-invalid:border-destructive aria-invalid:ring-destructive/20"
                 />
               </div>
               <p className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
@@ -109,7 +105,7 @@ export function WelcomeModal() {
                     type="button"
                     onClick={() => applyTestPostcode(code)}
                     aria-label={`${code} eintragen und prüfen (${label})`}
-                    className="rounded-full border border-input bg-muted px-2 py-0.5 font-mono font-semibold text-foreground transition-colors hover:border-primary hover:bg-primary/10"
+                    className="rounded-md border border-input bg-background px-2 py-0.5 font-mono text-foreground transition-colors hover:bg-muted"
                   >
                     {code}
                   </button>
@@ -122,7 +118,7 @@ export function WelcomeModal() {
               )}
               <button
                 type="submit"
-                className="mt-1 h-12 rounded-lg bg-primary px-4 font-bold text-primary-foreground transition-colors hover:bg-primary/90"
+                className="mt-1 h-12 rounded-md bg-primary px-4 font-medium text-primary-foreground transition-colors hover:bg-primary/90"
               >
                 Guthaben sichern & Lieferung prüfen
               </button>
@@ -142,7 +138,7 @@ export function WelcomeModal() {
                 <CircleCheck className="size-5" aria-hidden="true" />
                 Super, wir liefern nach {postcode} {DELIVERY_CITY}!
               </p>
-              <section aria-labelledby="conditions-title" className="rounded-xl bg-background p-4">
+              <section aria-labelledby="conditions-title" className="border-y border-border py-4">
                 <h3 id="conditions-title" className="text-sm font-bold">
                   Deine Bedingungen
                 </h3>
@@ -156,7 +152,7 @@ export function WelcomeModal() {
               <button
                 type="button"
                 onClick={close}
-                className="h-12 rounded-lg bg-primary px-4 font-bold text-primary-foreground transition-colors hover:bg-primary/90"
+                className="h-12 rounded-md bg-primary px-4 font-medium text-primary-foreground transition-colors hover:bg-primary/90"
               >
                 Jetzt einkaufen
               </button>
@@ -172,7 +168,7 @@ export function WelcomeModal() {
 
           {showResult && deliveryStatus === "not-deliverable" && (
             <div className="flex flex-col gap-4">
-              <div className="rounded-xl bg-background p-4 text-sm">
+              <div className="border-y border-border py-4 text-sm">
                 <p className="font-semibold">Schade – nach {postcode} liefern wir noch nicht.</p>
                 <p className="mt-1 text-muted-foreground">
                   Aktuell beliefern wir {DELIVERY_CITY} (PLZ {DELIVERABLE_POSTCODES.from}–{DELIVERABLE_POSTCODES.to}).
@@ -185,14 +181,14 @@ export function WelcomeModal() {
                   setValue("")
                   setEditing(true)
                 }}
-                className="h-12 rounded-lg bg-primary px-4 font-bold text-primary-foreground transition-colors hover:bg-primary/90"
+                className="h-12 rounded-md bg-primary px-4 font-medium text-primary-foreground transition-colors hover:bg-primary/90"
               >
                 Andere PLZ prüfen
               </button>
               <button
                 type="button"
                 onClick={close}
-                className="h-12 rounded-lg border border-input px-4 font-semibold transition-colors hover:bg-muted"
+                className="h-12 rounded-md border border-input px-4 font-medium transition-colors hover:bg-muted"
               >
                 Trotzdem umsehen
               </button>

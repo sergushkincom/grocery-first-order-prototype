@@ -9,7 +9,6 @@ import { formatEUR } from "@/lib/format"
 import { minimumLiveAnnouncement, playsReachedGlow, thresholdCrossing } from "@/lib/minimum-threshold"
 import { useShop } from "@/lib/shop-store"
 import { cn } from "@/lib/utils"
-import { FoodMark } from "@/components/food-mark"
 import { MinimumMeter } from "@/components/minimum-meter"
 
 const MORPH_SPRING = { stiffness: 120, damping: 22 }
@@ -53,7 +52,7 @@ function useReachedGlow(minReached: boolean) {
 
 export function DealBar() {
   return (
-    <div data-tour="deals" className="border-t border-dashed border-border bg-paper">
+    <div data-tour="deals" className="border-t border-border bg-background">
       <div className="mx-auto flex max-w-[1440px] flex-col gap-2 px-4 py-2 text-sm md:flex-row md:items-center md:justify-between md:gap-6 lg:px-8">
         <DeliveryInfo />
         <MinimumProgress className="md:min-w-[30rem] md:max-w-2xl md:flex-1" />
@@ -131,7 +130,7 @@ export function MinimumProgress({
           className={cn(
             "flex min-w-0 gap-1.5",
             dark ? "items-start" : "items-center",
-            totals.minReached && (dark ? "text-[#8fd19e]" : "text-success"),
+            totals.minReached && (dark ? "text-[#9dccad]" : "text-success"),
           )}
         >
           <MorphIcon
@@ -143,7 +142,7 @@ export function MinimumProgress({
             reducedMotion="user"
             className={cn(
               "shrink-0 transition-colors duration-500 ease-out motion-reduce:transition-none",
-              totals.minReached ? (dark ? "text-[#8fd19e]" : "text-success") : "text-primary",
+              totals.minReached ? (dark ? "text-[#9dccad]" : "text-success") : "text-primary",
               dark && "mt-0.5",
             )}
           />
@@ -168,7 +167,6 @@ export function MinimumProgress({
               dark ? "mt-0.5 text-primary hover:text-primary/80" : "text-secondary-foreground hover:text-foreground",
             )}
           >
-            <FoodMark src="/products/gurke.png" className="size-5" />
             Mit KI auffüllen
           </button>
         )}

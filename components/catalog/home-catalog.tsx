@@ -27,7 +27,7 @@ export function HomeCatalog() {
         <ShopTourButton />
       </div>
       <section aria-labelledby="categories-title">
-        <h2 id="categories-title" className="mb-4 font-display text-3xl tracking-tight sm:text-4xl">
+        <h2 id="categories-title" className="mb-5 text-2xl font-semibold tracking-tight">
           Kategorien
         </h2>
         <CategoryTiles active={category} onSelect={setCategory} />
@@ -35,7 +35,7 @@ export function HomeCatalog() {
 
       <section aria-labelledby="products-title">
         <div className="mb-5 flex items-baseline justify-between gap-4">
-          <h2 id="products-title" className="font-display text-3xl tracking-tight sm:text-4xl">
+          <h2 id="products-title" className="text-2xl font-semibold tracking-tight">
             {heading}
           </h2>
           <span className="flex items-baseline gap-3 text-sm text-muted-foreground">
@@ -60,8 +60,8 @@ export function HomeCatalog() {
             ))}
           </ul>
         ) : (
-          <div className="border border-dashed border-border bg-paper p-8 text-center">
-            <p className="font-display text-xl font-semibold">Keine Produkte gefunden.</p>
+          <div className="border-y border-border py-12 text-center">
+            <p className="text-lg font-semibold">Keine Produkte gefunden.</p>
             <button
               type="button"
               onClick={() => {

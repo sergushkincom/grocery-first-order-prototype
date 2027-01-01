@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Barlow_Condensed, Fraunces, Source_Sans_3 } from 'next/font/google'
+import { Inter } from 'next/font/google'
 import { Toaster } from 'sonner'
 import { ShopProvider } from '@/lib/shop-store'
 import { SiteHeader } from '@/components/site-header'
@@ -11,13 +11,7 @@ import { AiFillPanel } from '@/components/ai-fill-panel'
 import { ShopTourProvider } from '@/components/shop-tour'
 import './globals.css'
 
-const sourceSans = Source_Sans_3({ subsets: ['latin'], variable: '--font-source' })
-const fraunces = Fraunces({ subsets: ['latin'], variable: '--font-fraunces' })
-const barlow = Barlow_Condensed({
-  subsets: ['latin'],
-  weight: ['600', '700'],
-  variable: '--font-barlow',
-})
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
 
 const siteUrl = 'https://grocery.sergushkin.dev'
 
@@ -49,7 +43,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   colorScheme: 'light',
-  themeColor: '#1c2820',
+  themeColor: '#ffffff',
 }
 
 export default function RootLayout({
@@ -58,7 +52,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="de" className={`${sourceSans.variable} ${fraunces.variable} ${barlow.variable}`}>
+    <html lang="de" className={inter.variable}>
       <body className="flex min-h-dvh flex-col antialiased">
         <ShopProvider>
           <ShopTourProvider>

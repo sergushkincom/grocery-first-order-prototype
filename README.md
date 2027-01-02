@@ -8,9 +8,9 @@ Relevant for grocery-delivery and quick-commerce products, where the first order
 
 **Case study:** [Design Case Study #12 — First order: show the deal before the cart](https://dribbble.com/shots/27878569-Design-Case-Study-12-First-Order-Show-the-Deal-Before-Cart) on Dribbble
 
-![First order: postcode 80331 → the deal → shopping with the deal bar → cart → checkout](docs/first-order-flow.gif)
+![First order: shop → first add → postcode 80331 → the deal → cart → checkout](docs/first-order-flow.gif)
 
-Greeting → cart → checkout, recorded at 1280 × 800 before the welcome window moved to the first add: postcode 80331, the deal, two items past the €20 minimum, the cart summary, one-page checkout.
+First add → cart → checkout, recorded at 1280 × 800: the postcode check opens on the first item, then the deal, two more items past the €20 minimum, the cart summary, one-page checkout.
 
 ## The idea
 
